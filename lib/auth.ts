@@ -17,7 +17,7 @@ export function homeFor(role: Role): string {
     case 'DOCTOR':
       return '/doctor';
     case 'NURSE':
-      return '/doctor';
+      return '/nurse';
     case 'MANAGER':
       return '/manager';
     case 'ADMIN':

@@ -3,7 +3,7 @@
 CSE251 Software Engineering · Project Bonus · Fox Team · Alamein International University
 
 A working web application built from the team's own diagrams: DFD Level 0/1/2, the Level 1 architecture
-and the five sequence diagrams. Five user types, a real PostgreSQL database, and every action writes to
+and the five sequence diagrams. Six user types, a real PostgreSQL database, and every action writes to
 that database.
 
 - **Frontend** — Next.js 14 (App Router), server-rendered pages, hand-written CSS
@@ -38,7 +38,7 @@ All accounts use the password **`Passw0rd!`**
 | Patient | `sara.patient@clinic.test` | `/patient` |
 | Receptionist | `reception@clinic.test` | `/reception` |
 | Doctor | `doctor.card@clinic.test` | `/doctor` |
-| Nurse | `nurse.card@clinic.test` | `/doctor` |
+| Nurse | `nurse.card@clinic.test` | `/nurse` |
 | Department Manager | `manager.card@clinic.test` | `/manager` |
 | System Administrator | `admin@clinic.test` | `/admin` |
 

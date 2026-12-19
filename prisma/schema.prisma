@@ -127,6 +127,7 @@ model User {
   competencies       Competency[]
   audits             SafetyAudit[]
   terminalMoves      TerminalTransfer[] @relation("TransferActor")
+  vitals             Vitals[]         @relation("VitalsRecorder")
 
   @@index([role])
 }
@@ -265,6 +266,7 @@ model QueueTicket {
   createdBy    User?         @relation("TicketCreator", fields: [createdById], references: [id])
   payment      Payment?
   consultation Consultation?
+  vitals       Vitals?
   changes      TicketChange[]
 
   @@index([clinicId, queueDate])
@@ -396,6 +398,29 @@ model Consultation {
 
   ticket QueueTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
   doctor User        @relation(fields: [doctorId], references: [id])
+}
+
+// Process 13.0 - Nursing observations: the vitals a nurse records against today's visit
+model Vitals {
+  id          String   @id @default(cuid())
+  ticketId    String   @unique
+  nurseId     String
+  temperature Float?
+  systolic    Int?
+  diastolic   Int?
+  pulse       Int?
+  spo2        Int?
+  weightKg    Float?
+  heightCm    Float?
+  notes       String?
+  recordedAt  DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  ticket QueueTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  nurse  User        @relation("VitalsRecorder", fields: [nurseId], references: [id])
+
+  @@index([nurseId])
+  @@index([recordedAt])
 }
 
 // FR10 active shift rosters and staff availability

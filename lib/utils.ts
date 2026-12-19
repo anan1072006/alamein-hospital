@@ -57,3 +57,24 @@ export function slotsFor(clinic: { opensAt: string; closesAt: string; dailyCapac
   }
   return out;
 }
+
+/** One readable line of vitals, or a dash when nothing was recorded. */
+export function vitalsSummary(v: {
+  temperature?: number | null;
+  systolic?: number | null;
+  diastolic?: number | null;
+  pulse?: number | null;
+  spo2?: number | null;
+  weightKg?: number | null;
+  heightCm?: number | null;
+} | null | undefined): string {
+  if (!v) return '-';
+  const bits: string[] = [];
+  if (v.temperature != null) bits.push(v.temperature.toFixed(1) + ' \u00b0C');
+  if (v.systolic != null || v.diastolic != null) bits.push((v.systolic ?? '-') + '/' + (v.diastolic ?? '-') + ' mmHg');
+  if (v.pulse != null) bits.push(v.pulse + ' bpm');
+  if (v.spo2 != null) bits.push('SpO2 ' + v.spo2 + '%');
+  if (v.weightKg != null) bits.push(v.weightKg + ' kg');
+  if (v.heightCm != null) bits.push(v.heightCm + ' cm');
+  return bits.length ? bits.join(' \u00b7 ') : '-';
+}

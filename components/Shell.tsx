@@ -68,10 +68,10 @@ const NAV: Record<string, NavGroup[]> = {
   ],
   NURSE: [
     {
-      group: 'nav.group.clinic',
+      group: 'nav.group.nursing',
       items: [
-        { href: '/doctor', key: 'nav.doctorQueue', icon: 'clip' },
-        { href: '/doctor/consultations', key: 'nav.consultations', icon: 'file' }
+        { href: '/nurse', key: 'nav.myPatients', icon: 'users' },
+        { href: '/nurse/log', key: 'nav.vitalsLog', icon: 'clip' }
       ]
     }
   ],
