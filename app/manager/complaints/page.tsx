@@ -41,7 +41,7 @@ export default async function ManageComplaints({
         <div>
           <div className="crumb">{tr('Department / Complaints')}</div>
           <h1>{tr('Complaints')}</h1>
-          <p>{tr('Process 9.0 · steps 9.4, 9.5, 9.6 · FR16.1–FR16.5')}</p>
+          <p>{tr('Triage complaints and escalate what runs past 48 hours.')}</p>
         </div>
         <div className="pill-row">
           {['active', 'ESCALATED', 'RESOLVED', 'all'].map((s) => (

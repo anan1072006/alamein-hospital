@@ -101,7 +101,7 @@ export default async function TicketPage({
             <form action="/api/queue/checkin" method="post" style={{ marginTop: 12 }}>
               <input type="hidden" name="ticketId" value={ticket.id} />
               <button className="btn secondary small" type="submit">
-                {tr('Remote check-in (process 3.5)')}
+                {tr('Remote check-in')}
               </button>
             </form>
           ) : null}
@@ -170,7 +170,7 @@ export default async function TicketPage({
 
       {['WAITING', 'CALLED'].includes(ticket.status) ? (
         <div className="card">
-          <h3>{tr('Change this booking (FR14)')}</h3>
+          <h3>{tr('Change this booking')}</h3>
           <p className="hint">{tr('Move the visit to another free slot, or cancel it. Cancelling a paid ticket marks the payment for refund.')}</p>
           <div className="grid g2">
             <form action="/api/tickets/reschedule" method="post">

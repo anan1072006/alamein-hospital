@@ -8,169 +8,24 @@
 <script src="dict.js"></script>
 </head>
 <body>
-<div class="proto-bar">
-  <b>Alamein Hospital · clickable prototype</b>
-  <span>Patient dashboard</span>
-  <span style="margin-left:auto;display:flex;gap:12px;align-items:center">
-    <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button>
-    <button id="langToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">العربية</button>
-    <a href="index.html">All screens</a>
-  </span>
+<div class="proto-bar"> <b>Alamein Hospital · clickable prototype</b> <span>Patient dashboard</span> <span style="margin-left:auto;display:flex;gap:12px;align-items:center"> <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button> <button id="langToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">العربية</button> <a href="index.html">All screens</a> </span>
 </div>
 <div class="proto-map"><a href="index.html" class="">Start</a><a href="login.html" class="">Sign in</a><a href="register.html" class="">Register + OTP</a><a href="patient-dashboard.html" class="here">Patient</a><a href="patient-book.html" class="">Booking</a><a href="patient-ticket.html" class="">Ticket</a><a href="patient-pay.html" class="">Payment</a><a href="patient-feedback.html" class="">Feedback</a><a href="patient-complaints.html" class="">Complaints</a><a href="patient-complaint-detail.html" class="">Complaint status</a><a href="reception-desk.html" class="">Reception</a><a href="reception-walkin.html" class="">Walk-in</a><a href="reception-queue.html" class="">Queue</a><a href="reception-cash.html" class="">Cash desk</a><a href="doctor-queue.html" class="">Doctor</a><a href="manager-dashboard.html" class="">Manager</a><a href="manager-feedback.html" class="">Report</a><a href="manager-complaints.html" class="">Complaints mgmt</a><a href="manager-actions.html" class="">Actions</a><a href="admin-overview.html" class="">Admin</a><a href="admin-users.html" class="">Users</a><a href="reception-terminals.html" class="">Terminals</a><a href="reception-shift-report.html" class="">Shift report</a><a href="patient-documents.html" class="">Documents</a><a href="patient-notifications.html" class="">Notifications</a><a href="patient-history.html" class="">History</a><a href="manager-roster.html" class="">Rosters</a><a href="manager-safety.html" class="">Safety</a><a href="forgot.html" class="">Password recovery</a><a href="reset.html" class="">New password</a></div>
-<div class="app" style="grid-template-columns:248px 1fr;min-height:auto">
-  <aside class="sidebar" style="height:auto;position:static;border-radius:0">
-        <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div>
-        <div class="who"><b>Sara Ahmed Ibrahim</b>Patient</div>
-        <nav class="nav"><a href="patient-dashboard.html" class="active">Dashboard</a><a href="patient-book.html" class="">Book a queue slot</a><a href="patient-ticket.html" class="">My ticket</a><a href="patient-feedback.html" class="">Give feedback</a><a href="patient-complaints.html" class="">My complaints</a><a href="patient-history.html" class="">Consultation history</a><a href="patient-documents.html" class="">My documents</a><a href="patient-notifications.html" class="">Notifications</a></nav>
-        <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div>
-      </aside>
-  <main class="main">
-    
-    
-<div class="page-head">
-  <div><div class="crumb">Patient portal</div><h1>Hello, Sara</h1><p>Your queue tickets, payments, feedback and complaints in one place.</p></div>
-  <a class="btn" href="patient-book.html">Book a queue slot</a>
+<div class="app" style="grid-template-columns:248px 1fr;min-height:auto"> <aside class="sidebar" style="height:auto;position:static;border-radius:0"> <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div> <div class="who"><b>Sara Ahmed Ibrahim</b>Patient</div> <nav class="nav"><a href="patient-dashboard.html" class="active">Dashboard</a><a href="patient-book.html" class="">Book a queue slot</a><a href="patient-ticket.html" class="">My ticket</a><a href="patient-feedback.html" class="">Give feedback</a><a href="patient-complaints.html" class="">My complaints</a><a href="patient-history.html" class="">Consultation history</a><a href="patient-documents.html" class="">My documents</a><a href="patient-notifications.html" class="">Notifications</a></nav> <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div> </aside> <main class="main"> <div class="page-head"> <div><div class="crumb">Patient portal</div><h1>Hello, Sara</h1><p>Your queue tickets, payments, feedback and complaints in one place.</p></div> <a class="btn" href="patient-book.html">Book a queue slot</a>
 </div>
-<div class="grid" style="grid-template-columns:1.25fr 1fr;margin-bottom:18px">
-  <div class="card">
-    <div class="split" style="margin-bottom:4px">
-      <div>
-        <div class="eyebrow">How your care feels</div>
-        <h3 style="margin:0;font-size:20px">3.8 out of 5</h3>
-      </div>
-      <span class="right pill-tag">5 ratings</span>
-    </div>
-    <p class="small muted" style="margin:0 0 16px">Averaged across the five Patient-Centered Care dimensions you have rated.</p>
-    <div class="compass big">
-      <div class="compass-row"><span class="name">Respect and dignity</span><span class="track"><span style="width:92%"></span></span><span class="val">4.6</span></div>
-      <div class="compass-row"><span class="name">Communication</span><span class="track"><span style="width:92%"></span></span><span class="val">4.6</span></div>
-      <div class="compass-row"><span class="name">Patient involvement</span><span class="track"><span style="width:72%"></span></span><span class="val">3.6</span></div>
-      <div class="compass-row"><span class="name">Responsiveness</span><span class="track"><span style="width:84%"></span></span><span class="val">4.2</span></div>
-      <div class="compass-row"><span class="name">Accessibility</span><span class="track"><span style="width:84%"></span></span><span class="val">4.2</span></div>
-    </div>
-    <div class="quote" style="margin-top:18px">“I was not told why the appointment was delayed.”<div class="small muted" style="margin-top:4px">Your words, shared with the department.</div></div>
-  </div>
-  <div class="card">
-    <div class="eyebrow">Where you are now</div>
-    <div class="split" style="align-items:flex-end;margin-bottom:6px">
-      <div>
-        <div class="small muted">Your ticket</div>
-        <div style="font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--navy)">Q-DERM-1220-001</div>
-      </div>
-      <div class="right" style="text-align:right"><div class="small muted">Position</div><div class="pos">1</div></div>
-    </div>
-    <p class="small" style="margin:0 0 4px">Dermatology Clinic · 2026-12-20 10:30</p>
-    <div class="pill-row" style="margin:10px 0 14px"><span class="badge info">WAITING</span><span class="badge warn">PENDING</span></div>
-    <a class="btn block" href="patient-ticket.html">Open my ticket</a>
-    <div class="alert warn" style="margin:14px 0 0">1 ticket still unpaid.</div>
-  </div>
+<div class="grid" style="grid-template-columns:1.25fr 1fr;margin-bottom:18px"> <div class="card"> <div class="split" style="margin-bottom:4px"> <div> <div class="eyebrow">How your care feels</div> <h3 style="margin:0;font-size:20px">3.8 out of 5</h3> </div> <span class="right pill-tag">5 ratings</span> </div> <p class="small muted" style="margin:0 0 16px">Averaged across the five Patient-Centered Care dimensions you have rated.</p> <div class="compass big"> <div class="compass-row"><span class="name">Respect and dignity</span><span class="track"><span style="width:92%"></span></span><span class="val">4.6</span></div> <div class="compass-row"><span class="name">Communication</span><span class="track"><span style="width:92%"></span></span><span class="val">4.6</span></div> <div class="compass-row"><span class="name">Patient involvement</span><span class="track"><span style="width:72%"></span></span><span class="val">3.6</span></div> <div class="compass-row"><span class="name">Responsiveness</span><span class="track"><span style="width:84%"></span></span><span class="val">4.2</span></div> <div class="compass-row"><span class="name">Accessibility</span><span class="track"><span style="width:84%"></span></span><span class="val">4.2</span></div> </div> <div class="quote" style="margin-top:18px">“I was not told why the appointment was delayed.”<div class="small muted" style="margin-top:4px">Your words, shared with the department.</div></div> </div> <div class="card"> <div class="eyebrow">Where you are now</div> <div class="split" style="align-items:flex-end;margin-bottom:6px"> <div> <div class="small muted">Your ticket</div> <div style="font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--navy)">Q-DERM-1220-001</div> </div> <div class="right" style="text-align:right"><div class="small muted">Position</div><div class="pos">1</div></div> </div> <p class="small" style="margin:0 0 4px">Dermatology Clinic · 2026-12-20 10:30</p> <div class="pill-row" style="margin:10px 0 14px"><span class="badge info">WAITING</span><span class="badge warn">PENDING</span></div> <a class="btn block" href="patient-ticket.html">Open my ticket</a> <div class="alert warn" style="margin:14px 0 0">1 ticket still unpaid.</div> </div>
 </div>
-<div class="card" style="margin-bottom:18px">
-  <div class="eyebrow">The loop that improves your care</div>
-  <p class="small muted" style="margin:-4px 0 16px">Every visit you rate and every complaint you file goes to the department, and the department answers with an action. This is your side of that loop.</p>
-  <div class="loop">
-    <div class="loop-step"><div class="n">Step 01</div><div class="t">Visits booked</div><div class="d">tickets you have held</div><div class="v">6</div></div>
-    <div class="loop-step"><div class="n">Step 02</div><div class="t">Visits completed</div><div class="d">seen by a clinician</div><div class="v">5</div></div>
-    <div class="loop-step"><div class="n">Step 03</div><div class="t">Rated</div><div class="d">experiences shared</div><div class="v">5</div></div>
-    <div class="loop-step"><div class="n">Step 04</div><div class="t">Answered</div><div class="d">1 still open</div><div class="v">0</div></div>
-  </div>
+<div class="card" style="margin-bottom:18px"> <div class="eyebrow">The loop that improves your care</div> <p class="small muted" style="margin:-4px 0 16px">Every visit you rate and every complaint you file goes to the department, and the department answers with an action. This is your side of that loop.</p> <div class="loop"> <div class="loop-step"><div class="n">Step 01</div><div class="t">Visits booked</div><div class="d">tickets you have held</div><div class="v">6</div></div> <div class="loop-step"><div class="n">Step 02</div><div class="t">Visits completed</div><div class="d">seen by a clinician</div><div class="v">5</div></div> <div class="loop-step"><div class="n">Step 03</div><div class="t">Rated</div><div class="d">experiences shared</div><div class="v">5</div></div> <div class="loop-step"><div class="n">Step 04</div><div class="t">Answered</div><div class="d">1 still open</div><div class="v">0</div></div> </div>
 </div>
 <div class="alert warn">You have 1 unpaid ticket. Pay online to confirm your place in the queue.</div>
-<div class="grid g4" style="margin-bottom:16px">
-  <div class="stat"><div class="k">Active ticket</div><div class="v">Q-DERM-1220-001</div><div class="d">Dermatology Clinic</div></div>
-  <div class="stat"><div class="k">Tickets today</div><div class="v">2</div><div class="d">2026-12-19</div></div>
-  <div class="stat"><div class="k">Paid to date</div><div class="v">EGP 530</div><div class="d">3 payments</div></div>
-  <div class="stat"><div class="k">Feedback given</div><div class="v">4</div><div class="d">1 open complaint</div></div>
+<div class="grid g4" style="margin-bottom:16px"> <div class="stat"><div class="k">Active ticket</div><div class="v">Q-DERM-1220-001</div><div class="d">Dermatology Clinic</div></div> <div class="stat"><div class="k">Tickets today</div><div class="v">2</div><div class="d">2026-12-19</div></div> <div class="stat"><div class="k">Paid to date</div><div class="v">EGP 530</div><div class="d">3 payments</div></div> <div class="stat"><div class="k">Feedback given</div><div class="v">4</div><div class="d">1 open complaint</div></div>
 </div>
-<div class="card">
-  <h3>My queue tickets</h3>
-  <div class="table-wrap">
-    <table class="table">
-      <thead><tr><th>Ticket</th><th>Clinic</th><th>Date / slot</th><th>Type</th><th>Status</th><th>Payment</th><th></th></tr></thead>
-      <tbody>
-        <tr><td class="mono">Q-DERM-1220-001</td><td>Dermatology Clinic<div class="small muted">Dermatology</div></td><td>2026-12-20<div class="small muted">10:30</div></td><td><span class="badge info">Booked</span></td><td><span class="badge info">WAITING</span></td><td><span class="badge warn">PENDING</span></td><td><a class="btn secondary small" href="patient-ticket.html">Open</a></td></tr>
-        <tr><td class="mono">Q-CARD-1219-001</td><td>Cardiology Clinic<div class="small muted">Cardiology</div></td><td>2026-12-19<div class="small muted">09:00</div></td><td><span class="badge info">Booked</span></td><td><span class="badge warn">SERVING</span></td><td><span class="badge ok">PAID</span></td><td><a class="btn secondary small" href="patient-ticket.html">Open</a></td></tr>
-        <tr><td class="mono">Q-PED-1218-002</td><td>Pediatrics Clinic<div class="small muted">Pediatrics</div></td><td>2026-12-18<div class="small muted">11:15</div></td><td><span class="badge info">Booked</span></td><td><span class="badge ok">COMPLETED</span></td><td><span class="badge ok">PAID</span></td><td><a class="btn secondary small" href="patient-feedback.html">Rate</a></td></tr>
-      </tbody>
-    </table>
-  </div>
+<div class="card"> <h3>My queue tickets</h3> <div class="table-wrap"> <table class="table"> <thead><tr><th>Ticket</th><th>Clinic</th><th>Date / slot</th><th>Type</th><th>Status</th><th>Payment</th><th></th></tr></thead> <tbody> <tr><td class="mono">Q-DERM-1220-001</td><td>Dermatology Clinic<div class="small muted">Dermatology</div></td><td>2026-12-20<div class="small muted">10:30</div></td><td><span class="badge info">Booked</span></td><td><span class="badge info">WAITING</span></td><td><span class="badge warn">PENDING</span></td><td><a class="btn secondary small" href="patient-ticket.html">Open</a></td></tr> <tr><td class="mono">Q-CARD-1219-001</td><td>Cardiology Clinic<div class="small muted">Cardiology</div></td><td>2026-12-19<div class="small muted">09:00</div></td><td><span class="badge info">Booked</span></td><td><span class="badge warn">SERVING</span></td><td><span class="badge ok">PAID</span></td><td><a class="btn secondary small" href="patient-ticket.html">Open</a></td></tr> <tr><td class="mono">Q-PED-1218-002</td><td>Pediatrics Clinic<div class="small muted">Pediatrics</div></td><td>2026-12-18<div class="small muted">11:15</div></td><td><span class="badge info">Booked</span></td><td><span class="badge ok">COMPLETED</span></td><td><span class="badge ok">PAID</span></td><td><a class="btn secondary small" href="patient-feedback.html">Rate</a></td></tr> </tbody> </table> </div>
 </div>
-<div class="grid g2" style="margin-top:16px">
-  <div class="card"><h3>Recent complaints</h3>
-    <table class="table"><tbody>
-      <tr><td><a href="patient-complaint-detail.html">Waited two hours past my appointment slot</a><div class="small muted">CMP-00001 · Cardiology Clinic</div></td><td><span class="badge bad">OPEN</span></td></tr>
-      <tr><td><a href="patient-complaint-detail.html">Charged twice for the same visit</a><div class="small muted">CMP-00004 · Orthopedics Clinic</div></td><td><span class="badge bad">ESCALATED</span></td></tr>
-    </tbody></table>
-  </div>
-  <div class="card"><h3>Quick actions</h3>
-    <div class="split"><a class="btn secondary" href="patient-feedback.html">Rate a visit</a><a class="btn secondary" href="patient-complaints.html">File a complaint</a><a class="btn secondary" href="patient-book.html">New booking</a></div>
-    <p class="small muted" style="margin-top:14px">Signed in as sara.patient@clinic.test</p>
-  </div>
+<div class="grid g2" style="margin-top:16px"> <div class="card"><h3>Recent complaints</h3> <table class="table"><tbody> <tr><td><a href="patient-complaint-detail.html">Waited two hours past my appointment slot</a><div class="small muted">CMP-00001 · Cardiology Clinic</div></td><td><span class="badge bad">OPEN</span></td></tr> <tr><td><a href="patient-complaint-detail.html">Charged twice for the same visit</a><div class="small muted">CMP-00004 · Orthopedics Clinic</div></td><td><span class="badge bad">ESCALATED</span></td></tr> </tbody></table> </div> <div class="card"><h3>Quick actions</h3> <div class="split"><a class="btn secondary" href="patient-feedback.html">Rate a visit</a><a class="btn secondary" href="patient-complaints.html">File a complaint</a><a class="btn secondary" href="patient-book.html">New booking</a></div> <p class="small muted" style="margin-top:14px">Signed in as sara.patient@clinic.test</p> </div>
+</div> </main>
 </div>
-  </main>
-</div>
-<script>
-  // Same cookie name as the app: the prototype remembers the choice per browser.
-  (function () {
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem('alamein-theme'); } catch (e) {}
-    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
-    var btn = document.getElementById('themeToggle');
-    function label() {
-      btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
-    }
-    label();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('alamein-theme', next); } catch (e) {}
-      label();
-    });
-  })();
-
-  // Language: swap the English text nodes for the Arabic ones from the app's own table.
-  (function () {
-    var DICT = window.ALAMEIN_DICT || {};
-    var root = document.documentElement;
-    var btn = document.getElementById('langToggle');
-    function walk(node, toAr) {
-      for (var n = node.firstChild; n; n = n.nextSibling) {
-        if (n.nodeType === 3) {
-          var raw = n.nodeValue;
-          var text = raw.trim();
-          if (!text) continue;
-          if (toAr) {
-            if (DICT[text]) {
-              n.__en = raw;
-              n.nodeValue = raw.replace(text, DICT[text]);
-            }
-          } else if (n.__en !== undefined) {
-            n.nodeValue = n.__en;
-            n.__en = undefined;
-          }
-        } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') {
-          walk(n, toAr);
-        }
-      }
-    }
-    function apply(lang) {
-      var ar = lang === 'ar';
-      root.setAttribute('lang', ar ? 'ar' : 'en');
-      root.setAttribute('dir', ar ? 'rtl' : 'ltr');
-      walk(document.body, ar);
-      if (btn) btn.textContent = ar ? 'English' : 'العربية';
-      try { localStorage.setItem('alamein-lang', lang); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('alamein-lang'); } catch (e) {}
-    if (saved === 'ar') apply('ar');
-    else if (btn) btn.textContent = 'العربية';
-    if (btn) btn.addEventListener('click', function () {
-      apply(root.getAttribute('dir') === 'rtl' ? 'en' : 'ar');
-    });
-  })();
+<script> // Same cookie name as the app: the prototype remembers the choice per browser. (function { var root = document.documentElement; var saved = null; try { saved = localStorage.getItem('alamein-theme'); } catch (e) {} if (saved === 'dark') root.setAttribute('data-theme', 'dark'); var btn = document.getElementById('themeToggle'); function label { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode'; } label; btn.addEventListener('click', function { var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem('alamein-theme', next); } catch (e) {} label; }); }); // Language: swap the English text nodes for the Arabic ones from the app's own table. (function { var DICT = window.ALAMEIN_DICT || {}; var root = document.documentElement; var btn = document.getElementById('langToggle'); function walk(node, toAr) { for (var n = node.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3) { var raw = n.nodeValue; var text = raw.trim; if (!text) continue; if (toAr) { if (DICT[text]) { n.__en = raw; n.nodeValue = raw.replace(text, DICT[text]); } } else if (n.__en !== undefined) { n.nodeValue = n.__en; n.__en = undefined; } } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') { walk(n, toAr); } } } function apply(lang) { var ar = lang === 'ar'; root.setAttribute('lang', ar ? 'ar' : 'en'); root.setAttribute('dir', ar ? 'rtl' : 'ltr'); walk(document.body, ar); if (btn) btn.textContent = ar ? 'English' : 'العربية'; try { localStorage.setItem('alamein-lang', lang); } catch (e) {} } var saved = null; try { saved = localStorage.getItem('alamein-lang'); } catch (e) {} if (saved === 'ar') apply('ar'); else if (btn) btn.textContent = 'العربية'; if (btn) btn.addEventListener('click', function { apply(root.getAttribute('dir') === 'rtl' ? 'en' : 'ar'); }); });
 </script>
 </body>
 </html>

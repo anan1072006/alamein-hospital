@@ -57,7 +57,7 @@ export default async function RosterPage({
 
       {uncovered.length > 0 ? (
         <div className="alert warn">
-          <b>{tr('Staffing alert (FR10.3).')}</b> No shift covers this hour in{' '}
+          <b>{tr('Staffing alert.')}</b> No shift covers this hour in{' '}
           {uncovered.map((c) => c.name).join(', ')}. Reassign a clinician or extend a shift.
         </div>
       ) : (

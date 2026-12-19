@@ -106,7 +106,7 @@ export default async function DoctorTicket({
         </div>
 
         <div className="card">
-          <h3>{tr('Consultation summary (process 12.0, US-19)')}</h3>
+          <h3>{tr('Consultation summary')}</h3>
           <form action="/api/consultations" method="post">
             <input type="hidden" name="ticketId" value={ticket.id} />
             <div className="field">

@@ -39,7 +39,7 @@ export default async function DoctorQueue({
         <div>
           <div className="crumb">{tr('Clinic')}</div>
           <h1>{clinics[0]?.name ?? 'My clinic'}</h1>
-          <p>{tr('Process 6.0 Manage Clinic Attendance · FR21.2 chronological queue')}</p>
+          <p>{tr('Call the next patient and keep the clinic moving.')}</p>
         </div>
         {next ? (
           <form action="/api/tickets/status" method="post">

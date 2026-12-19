@@ -27,7 +27,7 @@ export default async function CompetencyPage({
             <Link href="/manager">{tr('Department')}</Link> / {tr('Competency')}
           </div>
           <h1>{tr('Clinical competency and privileges')}</h1>
-          <p>{tr('FR11.1–FR11.4 · annual scores, procedure privileges and training gaps')}</p>
+          <p>{tr('Annual scores, procedure privileges and training gaps.')}</p>
         </div>
       </div>
 
@@ -45,7 +45,7 @@ export default async function CompetencyPage({
       </div>
 
       <div className="card">
-        <h3>{tr('Competency scores (FR11.1)')}</h3>
+        <h3>{tr('Competency scores')}</h3>
         {rows.length === 0 ? (
           <Empty>{tr('No competency records yet.')}</Empty>
         ) : (
@@ -87,7 +87,7 @@ export default async function CompetencyPage({
       </div>
 
       <div className="card">
-        <h3>{tr('Competency gap report (FR11.3)')}</h3>
+        <h3>{tr('Competency gap report')}</h3>
         {gaps.length === 0 ? (
           <div className="alert ok">{tr('No gaps. Everyone is above 80 with an active privilege.')}</div>
         ) : (

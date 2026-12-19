@@ -23,7 +23,7 @@ export default async function DocumentsPage({
         <div>
           <div className="crumb">{tr('Patient portal / Documents')}</div>
           <h1>{tr('Identity documents')}</h1>
-          <p>{tr('Process 11.4 Upload and Pre-validate Identity Document · FR1.3')}</p>
+          <p>{tr('Upload your national ID so reception can pre-validate it.')}</p>
         </div>
       </div>
 

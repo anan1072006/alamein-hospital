@@ -43,7 +43,7 @@ export default async function CashDesk({
             <Link href="/reception">{tr('Front desk')}</Link> / {tr('Cash desk')}
           </div>
           <h1>{tr('Cash desk')}</h1>
-          <p>{tr('Process 5.0 Manage Payment Transactions · step 5.4 Process Reception Cash')}</p>
+          <p>{tr('Collect desk payments and keep the cash ledger straight.')}</p>
         </div>
       </div>
 

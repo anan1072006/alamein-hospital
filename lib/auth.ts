@@ -35,15 +35,16 @@ export function checkPassword(plain: string, hash: string): Promise<boolean> {
   return bcrypt.compare(plain, hash);
 }
 
-export async function createSession(userId: string): Promise<string> {
+export async function createSession(userId: string, remember = true): Promise<string> {
   const token = randomBytes(32).toString('hex');
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
   await db.session.create({ data: { token, userId, expiresAt } });
+  // "Remember me" keeps the cookie for 30 days; otherwise it ends with the browser session.
   cookies().set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',
-    expires: expiresAt,
+    ...(remember ? { expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) } : {}),
     secure: process.env.NODE_ENV === 'production'
   });
   return token;

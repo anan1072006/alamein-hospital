@@ -24,7 +24,7 @@ export default async function NotificationsPage({
         <div>
           <div className="crumb">{tr('Notifications')}</div>
           <h1>{tr('Your notifications')}</h1>
-          <p>{tr('FR16.4 — patients are told when a complaint changes status.')}</p>
+          <p>{tr('We tell you here when a complaint changes status.')}</p>
         </div>
         {unread > 0 ? (
           <form action="/api/notifications/read" method="post">

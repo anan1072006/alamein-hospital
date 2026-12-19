@@ -31,7 +31,7 @@ export default async function ComplaintsPage({
         <div>
           <div className="crumb">{tr('Patient portal / Complaints')}</div>
           <h1>{tr('Complaints')}</h1>
-          <p>{tr('Process 9.0 Manage Patient Complaints · FR16.1–FR16.5')}</p>
+          <p>{tr('Raise a complaint or suggestion and follow it to the end.')}</p>
         </div>
       </div>
 

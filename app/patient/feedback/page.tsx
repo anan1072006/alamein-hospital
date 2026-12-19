@@ -73,7 +73,7 @@ export default async function FeedbackPage({
         <div>
           <div className="crumb">{tr('Patient portal / Feedback')}</div>
           <h1>{tr('Rate your visit')}</h1>
-          <p>{tr('Process 8.0 Manage Patient Feedback · FR15.2 five PCC dimensions')}</p>
+          <p>{tr('Rate the five dimensions of your care.')}</p>
         </div>
       </div>
 
@@ -147,7 +147,7 @@ export default async function FeedbackPage({
 
         <div className="row">
           <div className="field">
-            <label className="label">{tr('Your doctor (FR15.1)')}</label>
+            <label className="label">{tr('Your doctor')}</label>
             <select className="input" name="doctorRating" defaultValue="">
               <option value="">{tr('Prefer not to say')}</option>
               {[1, 2, 3, 4, 5].map((n) => (
@@ -158,7 +158,7 @@ export default async function FeedbackPage({
             </select>
           </div>
           <div className="field">
-            <label className="label">{tr('Nursing staff (FR15.1)')}</label>
+            <label className="label">{tr('Nursing staff')}</label>
             <select className="input" name="nurseRating" defaultValue="">
               <option value="">{tr('Prefer not to say')}</option>
               {[1, 2, 3, 4, 5].map((n) => (

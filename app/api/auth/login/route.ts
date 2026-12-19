@@ -36,6 +36,6 @@ export async function POST(req: Request) {
   if (!user.isVerified) return redirectTo(req, '/verify', { email: user.email, ok: 'Confirm your mobile number first.' });
 
   await db.user.update({ where: { id: user.id }, data: { failedAttempts: 0 } });
-  await createSession(user.id);
+  await createSession(user.id, str(f.get('remember')) === 'on');
   return redirectTo(req, homeFor(user.role), { ok: `Signed in as ${user.fullName}.` });
 }

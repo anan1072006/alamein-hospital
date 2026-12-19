@@ -32,7 +32,7 @@ export default async function PayPage({
             <Link href={`/patient/tickets/${ticket.id}`}>Ticket {ticket.ticketNo}</Link> / {tr('Checkout')}
           </div>
           <h1>{tr('Secure checkout')}</h1>
-          <p>{tr('Process 5.0 Manage Payment Transactions · steps 5.1 to 5.6')}</p>
+          <p>{tr('Pay for this visit online or at the desk.')}</p>
         </div>
         <Badge value="PENDING" text="Simulated gateway" />
       </div>

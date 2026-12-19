@@ -50,7 +50,7 @@ export default async function BookPage({
             <Link href="/patient">{tr('Patient portal')}</Link> / {tr('Book')}
           </div>
           <h1>{tr('Book a queue slot')}</h1>
-          <p>{tr('Process 3.0 Manage Queue Booking · FR13.1–FR13.4')}</p>
+          <p>{tr('Pick a clinic, then a slot that suits your day.')}</p>
         </div>
       </div>
 

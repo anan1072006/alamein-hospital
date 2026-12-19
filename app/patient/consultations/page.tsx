@@ -46,7 +46,7 @@ export default async function MyConsultations({
         <div>
           <div className="crumb">{tr('Patient portal / Consultation history')}</div>
           <h1>{tr('My consultation history')}</h1>
-          <p>{tr('FR2.2 search by doctor, diagnosis keyword or date · FR2.3 download a summary')}</p>
+          <p>{tr('Search by doctor, diagnosis or date, then download a summary.')}</p>
         </div>
       </div>
 

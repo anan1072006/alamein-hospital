@@ -54,7 +54,7 @@ export default async function AdminOverview({
         <div>
           <div className="crumb">{tr('Administration')}</div>
           <h1>{tr('Platform overview')}</h1>
-          <p>{tr('Process 11.6 account adoption analytics · all data across departments')}</p>
+          <p>{tr('Registration adoption across every department.')}</p>
         </div>
         <div className="split">
           <Link className="btn secondary small" href="/admin/users">

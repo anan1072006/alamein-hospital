@@ -8,120 +8,21 @@
 <script src="dict.js"></script>
 </head>
 <body>
-<div class="proto-bar">
-  <b>Alamein Hospital · clickable prototype</b>
-  <span>Complaint management</span>
-  <span style="margin-left:auto;display:flex;gap:12px;align-items:center">
-    <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button>
-    <button id="langToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">العربية</button>
-    <a href="index.html">All screens</a>
-  </span>
+<div class="proto-bar"> <b>Alamein Hospital · clickable prototype</b> <span>Complaint management</span> <span style="margin-left:auto;display:flex;gap:12px;align-items:center"> <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button> <button id="langToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">العربية</button> <a href="index.html">All screens</a> </span>
 </div>
 <div class="proto-map"><a href="index.html" class="">Start</a><a href="login.html" class="">Sign in</a><a href="register.html" class="">Register + OTP</a><a href="patient-dashboard.html" class="">Patient</a><a href="patient-book.html" class="">Booking</a><a href="patient-ticket.html" class="">Ticket</a><a href="patient-pay.html" class="">Payment</a><a href="patient-feedback.html" class="">Feedback</a><a href="patient-complaints.html" class="">Complaints</a><a href="patient-complaint-detail.html" class="">Complaint status</a><a href="reception-desk.html" class="">Reception</a><a href="reception-walkin.html" class="">Walk-in</a><a href="reception-queue.html" class="">Queue</a><a href="reception-cash.html" class="">Cash desk</a><a href="doctor-queue.html" class="">Doctor</a><a href="manager-dashboard.html" class="">Manager</a><a href="manager-feedback.html" class="">Report</a><a href="manager-complaints.html" class="here">Complaints mgmt</a><a href="manager-actions.html" class="">Actions</a><a href="admin-overview.html" class="">Admin</a><a href="admin-users.html" class="">Users</a><a href="reception-terminals.html" class="">Terminals</a><a href="reception-shift-report.html" class="">Shift report</a><a href="patient-documents.html" class="">Documents</a><a href="patient-notifications.html" class="">Notifications</a><a href="patient-history.html" class="">History</a><a href="manager-roster.html" class="">Rosters</a><a href="manager-safety.html" class="">Safety</a><a href="forgot.html" class="">Password recovery</a><a href="reset.html" class="">New password</a></div>
-<div class="app" style="grid-template-columns:248px 1fr;min-height:auto">
-  <aside class="sidebar" style="height:auto;position:static;border-radius:0">
-        <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div>
-        <div class="who"><b>Dr. Nadia Fouad</b>Department Manager</div>
-        <nav class="nav"><a href="manager-dashboard.html" class="">Analytics dashboard</a><a href="manager-feedback.html" class="">Feedback report</a><a href="manager-complaints.html" class="active">Complaints</a><a href="manager-actions.html" class="">Improvement actions</a><a href="manager-roster.html" class="">Rosters</a><a href="manager-safety.html" class="">Safety audits</a></nav>
-        <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div>
-      </aside>
-  <main class="main">
-    <div class="proto-note">Process 9.0 steps 9.4 track, 9.5 resolve, 9.6 escalate after 48 hours. The escalation runs before this screen renders, so the rule holds even if nobody clicks a button.</div>
-    
-<div class="page-head"><div><div class="crumb">Department / Complaints</div><h1>Complaints</h1><p>Process 9.0 · FR16.1–FR16.5</p></div>
-  <div class="pill-row"><a class="btn small" href="manager-complaints.html">Needs attention</a><a class="btn secondary small" href="manager-complaints.html">escalated</a><a class="btn secondary small" href="manager-complaints.html">resolved</a><a class="btn secondary small" href="manager-complaints.html">all</a></div></div>
-<div class="alert warn">2 complaints crossed the 48-hour deadline and were escalated automatically (FR16.5).</div>
-<div class="grid g4" style="margin-bottom:16px">
-  <div class="stat"><div class="k">Open</div><div class="v">1</div><div class="d">awaiting review</div></div>
-  <div class="stat"><div class="k">Escalated</div><div class="v">3</div><div class="d">past 48 hours</div></div>
-  <div class="stat"><div class="k">Resolved</div><div class="v">3</div><div class="d">closed cases</div></div>
-  <div class="stat"><div class="k">With actions</div><div class="v">5</div><div class="d">linked to improvement work</div></div>
+<div class="app" style="grid-template-columns:248px 1fr;min-height:auto"> <aside class="sidebar" style="height:auto;position:static;border-radius:0"> <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div> <div class="who"><b>Dr. Nadia Fouad</b>Department Manager</div> <nav class="nav"><a href="manager-dashboard.html" class="">Analytics dashboard</a><a href="manager-feedback.html" class="">Feedback report</a><a href="manager-complaints.html" class="active">Complaints</a><a href="manager-actions.html" class="">Improvement actions</a><a href="manager-roster.html" class="">Rosters</a><a href="manager-safety.html" class="">Safety audits</a></nav> <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div> </aside> <main class="main">  <div class="page-head"><div><div class="crumb">Department / Complaints</div><h1>Complaints</h1><p></p></div> <div class="pill-row"><a class="btn small" href="manager-complaints.html">Needs attention</a><a class="btn secondary small" href="manager-complaints.html">escalated</a><a class="btn secondary small" href="manager-complaints.html">resolved</a><a class="btn secondary small" href="manager-complaints.html">all</a></div></div>
+<div class="alert warn">2 complaints crossed the 48-hour deadline and were escalated automatically.</div>
+<div class="grid g4" style="margin-bottom:16px"> <div class="stat"><div class="k">Open</div><div class="v">1</div><div class="d">awaiting review</div></div> <div class="stat"><div class="k">Escalated</div><div class="v">3</div><div class="d">past 48 hours</div></div> <div class="stat"><div class="k">Resolved</div><div class="v">3</div><div class="d">closed cases</div></div> <div class="stat"><div class="k">With actions</div><div class="v">5</div><div class="d">linked to improvement work</div></div>
 </div>
-<div class="card">
-  <div class="split" style="margin-bottom:8px"><b>Waited two hours past my appointment slot</b><span class="badge bad">ESCALATED</span><span class="badge mute">Waiting time</span><span class="badge mute">HIGH</span><span class="small muted right">CMP-00001 · Cardiology Clinic · filed 2026-12-16 10:15</span></div>
-  <p class="small">My appointment was at 10:00 but I was seen after 12:00. Nobody explained the delay and I missed work.</p>
-  <p class="small muted">Patient: Sara Ahmed Ibrahim · 0111 222 3344 · deadline passed · escalated 2026-12-18 10:15</p>
-  <div class="divider"></div>
-  <div class="grid g2">
-    <div class="split"><select class="input" style="width:170px"><option>In review</option><option>Escalate now</option><option>Resolved</option><option>Closed</option></select><input class="input" placeholder="Resolution note (required to resolve)" style="flex:1"><a class="btn small" href="manager-complaints.html">Update</a></div>
-    <div class="split"><input class="input" placeholder="Create an improvement action for this complaint" style="flex:1"><a class="btn secondary small" href="manager-actions.html">Add action</a></div>
-  </div>
+<div class="card"> <div class="split" style="margin-bottom:8px"><b>Waited two hours past my appointment slot</b><span class="badge bad">ESCALATED</span><span class="badge mute">Waiting time</span><span class="badge mute">HIGH</span><span class="small muted right">CMP-00001 · Cardiology Clinic · filed 2026-12-16 10:15</span></div> <p class="small">My appointment was at 10:00 but I was seen after 12:00. Nobody explained the delay and I missed work.</p> <p class="small muted">Patient: Sara Ahmed Ibrahim · 0111 222 3344 · deadline passed · escalated 2026-12-18 10:15</p> <div class="divider"></div> <div class="grid g2"> <div class="split"><select class="input" style="width:170px"><option>In review</option><option>Escalate now</option><option>Resolved</option><option>Closed</option></select><input class="input" placeholder="Resolution note (required to resolve)" style="flex:1"><a class="btn small" href="manager-complaints.html">Update</a></div> <div class="split"><input class="input" placeholder="Create an improvement action for this complaint" style="flex:1"><a class="btn secondary small" href="manager-actions.html">Add action</a></div> </div>
 </div>
-<div class="card">
-  <div class="split" style="margin-bottom:8px"><b>Charged twice for the same visit</b><span class="badge bad">OPEN</span><span class="badge mute">Billing</span><span class="badge mute">HIGH</span><span class="small muted right">CMP-00004 · Orthopedics Clinic · filed 2026-12-15 09:40</span></div>
-  <p class="small">I paid at the desk and was also charged online for the same appointment.</p>
-  <p class="small muted">Patient: Karim Tarek Fouad · 0111 222 3388 · 9.5 hours until escalation</p>
-  <div class="divider"></div>
-  <div class="split"><select class="input" style="width:170px"><option>In review</option><option>Escalate now</option><option>Resolved</option><option>Closed</option></select><input class="input" placeholder="Resolution note (required to resolve)" style="flex:1"><a class="btn small" href="manager-complaints.html">Update</a></div>
+<div class="card"> <div class="split" style="margin-bottom:8px"><b>Charged twice for the same visit</b><span class="badge bad">OPEN</span><span class="badge mute">Billing</span><span class="badge mute">HIGH</span><span class="small muted right">CMP-00004 · Orthopedics Clinic · filed 2026-12-15 09:40</span></div> <p class="small">I paid at the desk and was also charged online for the same appointment.</p> <p class="small muted">Patient: Karim Tarek Fouad · 0111 222 3388 · 9.5 hours until escalation</p> <div class="divider"></div> <div class="split"><select class="input" style="width:170px"><option>In review</option><option>Escalate now</option><option>Resolved</option><option>Closed</option></select><input class="input" placeholder="Resolution note (required to resolve)" style="flex:1"><a class="btn small" href="manager-complaints.html">Update</a></div>
 </div>
-<div class="card">
-  <div class="split" style="margin-bottom:8px"><b>No lift access to the second floor</b><span class="badge bad">ESCALATED</span><span class="badge mute">Accessibility</span><span class="badge mute">HIGH</span><span class="small muted right">CMP-00006 · Cardiology Clinic · filed 2026-12-17 10:15</span></div>
-  <p class="small">My father uses a wheelchair and we could not reach the cardiology clinic without carrying him upstairs.</p>
-  <p class="small muted">Patient: Salma Adel Mahmoud · 0111 222 3399 · deadline passed · escalated 2026-12-19 10:15</p>
+<div class="card"> <div class="split" style="margin-bottom:8px"><b>No lift access to the second floor</b><span class="badge bad">ESCALATED</span><span class="badge mute">Accessibility</span><span class="badge mute">HIGH</span><span class="small muted right">CMP-00006 · Cardiology Clinic · filed 2026-12-17 10:15</span></div> <p class="small">My father uses a wheelchair and we could not reach the cardiology clinic without carrying him upstairs.</p> <p class="small muted">Patient: Salma Adel Mahmoud · 0111 222 3399 · deadline passed · escalated 2026-12-19 10:15</p>
+</div> </main>
 </div>
-  </main>
-</div>
-<script>
-  // Same cookie name as the app: the prototype remembers the choice per browser.
-  (function () {
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem('alamein-theme'); } catch (e) {}
-    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
-    var btn = document.getElementById('themeToggle');
-    function label() {
-      btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
-    }
-    label();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('alamein-theme', next); } catch (e) {}
-      label();
-    });
-  })();
-
-  // Language: swap the English text nodes for the Arabic ones from the app's own table.
-  (function () {
-    var DICT = window.ALAMEIN_DICT || {};
-    var root = document.documentElement;
-    var btn = document.getElementById('langToggle');
-    function walk(node, toAr) {
-      for (var n = node.firstChild; n; n = n.nextSibling) {
-        if (n.nodeType === 3) {
-          var raw = n.nodeValue;
-          var text = raw.trim();
-          if (!text) continue;
-          if (toAr) {
-            if (DICT[text]) {
-              n.__en = raw;
-              n.nodeValue = raw.replace(text, DICT[text]);
-            }
-          } else if (n.__en !== undefined) {
-            n.nodeValue = n.__en;
-            n.__en = undefined;
-          }
-        } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') {
-          walk(n, toAr);
-        }
-      }
-    }
-    function apply(lang) {
-      var ar = lang === 'ar';
-      root.setAttribute('lang', ar ? 'ar' : 'en');
-      root.setAttribute('dir', ar ? 'rtl' : 'ltr');
-      walk(document.body, ar);
-      if (btn) btn.textContent = ar ? 'English' : 'العربية';
-      try { localStorage.setItem('alamein-lang', lang); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('alamein-lang'); } catch (e) {}
-    if (saved === 'ar') apply('ar');
-    else if (btn) btn.textContent = 'العربية';
-    if (btn) btn.addEventListener('click', function () {
-      apply(root.getAttribute('dir') === 'rtl' ? 'en' : 'ar');
-    });
-  })();
+<script> // Same cookie name as the app: the prototype remembers the choice per browser. (function { var root = document.documentElement; var saved = null; try { saved = localStorage.getItem('alamein-theme'); } catch (e) {} if (saved === 'dark') root.setAttribute('data-theme', 'dark'); var btn = document.getElementById('themeToggle'); function label { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode'; } label; btn.addEventListener('click', function { var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem('alamein-theme', next); } catch (e) {} label; }); }); // Language: swap the English text nodes for the Arabic ones from the app's own table. (function { var DICT = window.ALAMEIN_DICT || {}; var root = document.documentElement; var btn = document.getElementById('langToggle'); function walk(node, toAr) { for (var n = node.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3) { var raw = n.nodeValue; var text = raw.trim; if (!text) continue; if (toAr) { if (DICT[text]) { n.__en = raw; n.nodeValue = raw.replace(text, DICT[text]); } } else if (n.__en !== undefined) { n.nodeValue = n.__en; n.__en = undefined; } } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') { walk(n, toAr); } } } function apply(lang) { var ar = lang === 'ar'; root.setAttribute('lang', ar ? 'ar' : 'en'); root.setAttribute('dir', ar ? 'rtl' : 'ltr'); walk(document.body, ar); if (btn) btn.textContent = ar ? 'English' : 'العربية'; try { localStorage.setItem('alamein-lang', lang); } catch (e) {} } var saved = null; try { saved = localStorage.getItem('alamein-lang'); } catch (e) {} if (saved === 'ar') apply('ar'); else if (btn) btn.textContent = 'العربية'; if (btn) btn.addEventListener('click', function { apply(root.getAttribute('dir') === 'rtl' ? 'en' : 'ar'); }); });
 </script>
 </body>
 </html>

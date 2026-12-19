@@ -61,7 +61,7 @@ export default async function FeedbackReport({
         <div>
           <div className="crumb">{tr('Department / Feedback')}</div>
           <h1>{tr('Patient feedback report')}</h1>
-          <p>{tr('Process 8.6 Publish Department Feedback Report · FR8.5')}</p>
+          <p>{tr('Department satisfaction, published for the team.')}</p>
         </div>
         <form action="/manager/feedback" method="get" className="split">
           <select className="input" name="clinic" defaultValue={clinicId ?? 'all'} style={{ width: 200 }}>

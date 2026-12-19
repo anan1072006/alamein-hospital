@@ -8,110 +8,16 @@
 <script src="dict.js"></script>
 </head>
 <body>
-<div class="proto-bar">
-  <b>Alamein Hospital · clickable prototype</b>
-  <span>Give feedback</span>
-  <span style="margin-left:auto;display:flex;gap:12px;align-items:center">
-    <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button>
-    <button id="langToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">العربية</button>
-    <a href="index.html">All screens</a>
-  </span>
+<div class="proto-bar"> <b>Alamein Hospital · clickable prototype</b> <span>Give feedback</span> <span style="margin-left:auto;display:flex;gap:12px;align-items:center"> <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button> <button id="langToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">العربية</button> <a href="index.html">All screens</a> </span>
 </div>
 <div class="proto-map"><a href="index.html" class="">Start</a><a href="login.html" class="">Sign in</a><a href="register.html" class="">Register + OTP</a><a href="patient-dashboard.html" class="">Patient</a><a href="patient-book.html" class="">Booking</a><a href="patient-ticket.html" class="">Ticket</a><a href="patient-pay.html" class="">Payment</a><a href="patient-feedback.html" class="here">Feedback</a><a href="patient-complaints.html" class="">Complaints</a><a href="patient-complaint-detail.html" class="">Complaint status</a><a href="reception-desk.html" class="">Reception</a><a href="reception-walkin.html" class="">Walk-in</a><a href="reception-queue.html" class="">Queue</a><a href="reception-cash.html" class="">Cash desk</a><a href="doctor-queue.html" class="">Doctor</a><a href="manager-dashboard.html" class="">Manager</a><a href="manager-feedback.html" class="">Report</a><a href="manager-complaints.html" class="">Complaints mgmt</a><a href="manager-actions.html" class="">Actions</a><a href="admin-overview.html" class="">Admin</a><a href="admin-users.html" class="">Users</a><a href="reception-terminals.html" class="">Terminals</a><a href="reception-shift-report.html" class="">Shift report</a><a href="patient-documents.html" class="">Documents</a><a href="patient-notifications.html" class="">Notifications</a><a href="patient-history.html" class="">History</a><a href="manager-roster.html" class="">Rosters</a><a href="manager-safety.html" class="">Safety</a><a href="forgot.html" class="">Password recovery</a><a href="reset.html" class="">New password</a></div>
-<div class="app" style="grid-template-columns:248px 1fr;min-height:auto">
-  <aside class="sidebar" style="height:auto;position:static;border-radius:0">
-        <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div>
-        <div class="who"><b>Sara Ahmed Ibrahim</b>Patient</div>
-        <nav class="nav"><a href="patient-dashboard.html" class="">Dashboard</a><a href="patient-book.html" class="">Book a queue slot</a><a href="patient-ticket.html" class="">My ticket</a><a href="patient-feedback.html" class="active">Give feedback</a><a href="patient-complaints.html" class="">My complaints</a><a href="patient-history.html" class="">Consultation history</a><a href="patient-documents.html" class="">My documents</a><a href="patient-notifications.html" class="">Notifications</a></nav>
-        <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div>
-      </aside>
-  <main class="main">
-    <div class="proto-note">Process 8.0 Manage Patient Feedback. FR15.2 defines the five Patient-Centered Care dimensions: respect and dignity, communication, patient involvement, responsiveness and accessibility.</div>
-    
-<div class="page-head"><div><div class="crumb">Patient portal / Feedback</div><h1>Rate your visit</h1><p>Process 8.0 · five PCC dimensions (FR15.2)</p></div></div>
-<div class="card" style="margin-bottom:16px"><h3>Visits waiting for your rating</h3>
-  <table class="table"><thead><tr><th>Ticket</th><th>Clinic</th><th>Completed</th></tr></thead><tbody>
-    <tr><td class="mono">Q-PED-1218-002</td><td>Pediatrics Clinic</td><td>2026-12-18 11:55</td></tr>
-  </tbody></table>
+<div class="app" style="grid-template-columns:248px 1fr;min-height:auto"> <aside class="sidebar" style="height:auto;position:static;border-radius:0"> <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div> <div class="who"><b>Sara Ahmed Ibrahim</b>Patient</div> <nav class="nav"><a href="patient-dashboard.html" class="">Dashboard</a><a href="patient-book.html" class="">Book a queue slot</a><a href="patient-ticket.html" class="">My ticket</a><a href="patient-feedback.html" class="active">Give feedback</a><a href="patient-complaints.html" class="">My complaints</a><a href="patient-history.html" class="">Consultation history</a><a href="patient-documents.html" class="">My documents</a><a href="patient-notifications.html" class="">Notifications</a></nav> <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div> </aside> <main class="main">  <div class="page-head"><div><div class="crumb">Patient portal / Feedback</div><h1>Rate your visit</h1><p>five PCC dimensions</p></div></div>
+<div class="card" style="margin-bottom:16px"><h3>Visits waiting for your rating</h3> <table class="table"><thead><tr><th>Ticket</th><th>Clinic</th><th>Completed</th></tr></thead><tbody> <tr><td class="mono">Q-PED-1218-002</td><td>Pediatrics Clinic</td><td>2026-12-18 11:55</td></tr> </tbody></table>
 </div>
-<div class="card">
-  <h3>Structured PCC ratings</h3>
-  <p class="hint">1 = very poor, 5 = excellent. All five dimensions are required.</p>
-  <div class="row">
-    <div class="field"><label class="label">Clinic visited</label><select class="input"><option>Pediatrics Clinic — Pediatrics</option><option>Cardiology Clinic — Cardiology</option></select></div>
-    <div class="field"><label class="label">Ticket number (optional)</label><select class="input"><option>Q-PED-1218-002 — Pediatrics Clinic</option></select></div>
-  </div>
-  <div class="field"><label class="label">Respect and dignity</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge info" style="padding:7px 12px">4</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">5 ✓</span><span class="small muted right">Was I treated politely and with respect?</span></div></div>
-  <div class="field"><label class="label">Communication</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">4 ✓</span><span class="badge info" style="padding:7px 12px">5</span><span class="small muted right">Did staff explain things clearly?</span></div></div>
-  <div class="field"><label class="label">Patient involvement</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">4 ✓</span><span class="badge info" style="padding:7px 12px">5</span><span class="small muted right">Was I included in decisions about my care?</span></div></div>
-  <div class="field"><label class="label">Responsiveness</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">4 ✓</span><span class="badge info" style="padding:7px 12px">5</span><span class="small muted right">How quickly did staff respond to my needs?</span></div></div>
-  <div class="field"><label class="label">Accessibility</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge info" style="padding:7px 12px">4</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">5 ✓</span><span class="small muted right">Was the clinic easy to reach and move around in?</span></div></div>
-  <div class="field"><label class="label">Comment (optional)</label><textarea class="input">The doctor explained everything clearly and did not rush me.</textarea></div>
-  <a class="btn" href="patient-dashboard.html">Submit feedback</a>
+<div class="card"> <h3>Structured PCC ratings</h3> <p class="hint">1 = very poor, 5 = excellent. All five dimensions are required.</p> <div class="row"> <div class="field"><label class="label">Clinic visited</label><select class="input"><option>Pediatrics Clinic — Pediatrics</option><option>Cardiology Clinic — Cardiology</option></select></div> <div class="field"><label class="label">Ticket number (optional)</label><select class="input"><option>Q-PED-1218-002 — Pediatrics Clinic</option></select></div> </div> <div class="field"><label class="label">Respect and dignity</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge info" style="padding:7px 12px">4</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">5 ✓</span><span class="small muted right">Was I treated politely and with respect?</span></div></div> <div class="field"><label class="label">Communication</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">4 ✓</span><span class="badge info" style="padding:7px 12px">5</span><span class="small muted right">Did staff explain things clearly?</span></div></div> <div class="field"><label class="label">Patient involvement</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">4 ✓</span><span class="badge info" style="padding:7px 12px">5</span><span class="small muted right">Was I included in decisions about my care?</span></div></div> <div class="field"><label class="label">Responsiveness</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">4 ✓</span><span class="badge info" style="padding:7px 12px">5</span><span class="small muted right">How quickly did staff respond to my needs?</span></div></div> <div class="field"><label class="label">Accessibility</label><div class="split" style="gap:6px"><span class="badge info" style="padding:7px 12px">1</span><span class="badge info" style="padding:7px 12px">2</span><span class="badge info" style="padding:7px 12px">3</span><span class="badge info" style="padding:7px 12px">4</span><span class="badge" style="padding:7px 12px;outline:2px solid #1d4ed8">5 ✓</span><span class="small muted right">Was the clinic easy to reach and move around in?</span></div></div> <div class="field"><label class="label">Comment (optional)</label><textarea class="input">The doctor explained everything clearly and did not rush me.</textarea></div> <a class="btn" href="patient-dashboard.html">Submit feedback</a>
+</div> </main>
 </div>
-  </main>
-</div>
-<script>
-  // Same cookie name as the app: the prototype remembers the choice per browser.
-  (function () {
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem('alamein-theme'); } catch (e) {}
-    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
-    var btn = document.getElementById('themeToggle');
-    function label() {
-      btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
-    }
-    label();
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('alamein-theme', next); } catch (e) {}
-      label();
-    });
-  })();
-
-  // Language: swap the English text nodes for the Arabic ones from the app's own table.
-  (function () {
-    var DICT = window.ALAMEIN_DICT || {};
-    var root = document.documentElement;
-    var btn = document.getElementById('langToggle');
-    function walk(node, toAr) {
-      for (var n = node.firstChild; n; n = n.nextSibling) {
-        if (n.nodeType === 3) {
-          var raw = n.nodeValue;
-          var text = raw.trim();
-          if (!text) continue;
-          if (toAr) {
-            if (DICT[text]) {
-              n.__en = raw;
-              n.nodeValue = raw.replace(text, DICT[text]);
-            }
-          } else if (n.__en !== undefined) {
-            n.nodeValue = n.__en;
-            n.__en = undefined;
-          }
-        } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') {
-          walk(n, toAr);
-        }
-      }
-    }
-    function apply(lang) {
-      var ar = lang === 'ar';
-      root.setAttribute('lang', ar ? 'ar' : 'en');
-      root.setAttribute('dir', ar ? 'rtl' : 'ltr');
-      walk(document.body, ar);
-      if (btn) btn.textContent = ar ? 'English' : 'العربية';
-      try { localStorage.setItem('alamein-lang', lang); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('alamein-lang'); } catch (e) {}
-    if (saved === 'ar') apply('ar');
-    else if (btn) btn.textContent = 'العربية';
-    if (btn) btn.addEventListener('click', function () {
-      apply(root.getAttribute('dir') === 'rtl' ? 'en' : 'ar');
-    });
-  })();
+<script> // Same cookie name as the app: the prototype remembers the choice per browser. (function { var root = document.documentElement; var saved = null; try { saved = localStorage.getItem('alamein-theme'); } catch (e) {} if (saved === 'dark') root.setAttribute('data-theme', 'dark'); var btn = document.getElementById('themeToggle'); function label { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode'; } label; btn.addEventListener('click', function { var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem('alamein-theme', next); } catch (e) {} label; }); }); // Language: swap the English text nodes for the Arabic ones from the app's own table. (function { var DICT = window.ALAMEIN_DICT || {}; var root = document.documentElement; var btn = document.getElementById('langToggle'); function walk(node, toAr) { for (var n = node.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3) { var raw = n.nodeValue; var text = raw.trim; if (!text) continue; if (toAr) { if (DICT[text]) { n.__en = raw; n.nodeValue = raw.replace(text, DICT[text]); } } else if (n.__en !== undefined) { n.nodeValue = n.__en; n.__en = undefined; } } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') { walk(n, toAr); } } } function apply(lang) { var ar = lang === 'ar'; root.setAttribute('lang', ar ? 'ar' : 'en'); root.setAttribute('dir', ar ? 'rtl' : 'ltr'); walk(document.body, ar); if (btn) btn.textContent = ar ? 'English' : 'العربية'; try { localStorage.setItem('alamein-lang', lang); } catch (e) {} } var saved = null; try { saved = localStorage.getItem('alamein-lang'); } catch (e) {} if (saved === 'ar') apply('ar'); else if (btn) btn.textContent = 'العربية'; if (btn) btn.addEventListener('click', function { apply(root.getAttribute('dir') === 'rtl' ? 'en' : 'ar'); }); });
 </script>
 </body>
 </html>

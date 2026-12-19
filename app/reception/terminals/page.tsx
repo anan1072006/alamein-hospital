@@ -51,7 +51,7 @@ export default async function TerminalsPage({
             <Link href="/reception">{tr('Front desk')}</Link> / {tr('Terminals')}
           </div>
           <h1>{tr('Multi-clinic terminal coordination')}</h1>
-          <p>{tr('Process 14.0 · FR4.1 capacity grid, FR4.2 re-routing, FR4.3 status alerts, FR4.4 transfer metrics')}</p>
+          <p>{tr('Watch clinic capacity and move walk-ins to a freer clinic.')}</p>
         </div>
       </div>
 
@@ -80,7 +80,7 @@ export default async function TerminalsPage({
       ) : null}
 
       <div className="card">
-        <h3>{tr('Capacity overview grid (FR4.1)')}</h3>
+        <h3>{tr('Capacity overview')}</h3>
         <div className="table-wrap">
           <table className="table">
             <thead>
@@ -138,7 +138,7 @@ export default async function TerminalsPage({
       </div>
 
       <div className="card">
-        <h3>{tr('Re-route a waiting walk-in (FR4.2)')}</h3>
+        <h3>{tr('Re-route a waiting walk-in')}</h3>
         <p className="hint">
           Use this when a counter is overloaded. The ticket keeps its number, moves to the chosen clinic and takes the
           next position there.
@@ -193,7 +193,7 @@ export default async function TerminalsPage({
 
       <div className="grid g2">
         <div className="card">
-          <h3>{tr('Transfer metrics (FR4.4)')}</h3>
+          <h3>{tr('Transfer metrics')}</h3>
           {pairs.size === 0 ? (
             <Empty>{tr('No transfers recorded yet.')}</Empty>
           ) : (

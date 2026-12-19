@@ -40,7 +40,7 @@ export default async function ActionsPage({
         <div>
           <div className="crumb">{tr('Department / Improvement actions')}</div>
           <h1>{tr('Quality improvement actions')}</h1>
-          <p>{tr('Process 10.0 · FR25.1–FR25.6 · target 80% implementation (BR11)')}</p>
+          <p>{tr('Turn complaints into improvements, aiming for 80% implementation.')}</p>
         </div>
       </div>
 
@@ -64,7 +64,7 @@ export default async function ActionsPage({
       </div>
 
       <form className="card" action="/api/actions" method="post">
-        <h3>{tr('Create an improvement action (FR25.1, FR25.2)')}</h3>
+        <h3>{tr('Create an improvement action')}</h3>
         <p className="hint">{tr('An action can be linked to a complaint or created from feedback and indicator trends.')}</p>
         <div className="row">
           <div className="field">
@@ -115,7 +115,7 @@ export default async function ActionsPage({
             <input className="input" type="date" name="dueDate" />
           </div>
           <div className="field">
-            <label className="label">{tr('Baseline value (FR25.5)')}</label>
+            <label className="label">{tr('Baseline value')}</label>
             <input className="input" type="number" name="baselineValue" min={0} max={100} placeholder="e.g. 62" />
           </div>
         </div>
@@ -169,7 +169,7 @@ export default async function ActionsPage({
                 placeholder={tr('Post-action value')}
                 style={{ width: 150 }}
               />
-              <input className="input" name="note" placeholder={tr('Progress note (FR25.3)')} style={{ flex: 1 }} />
+              <input className="input" name="note" placeholder={tr('Progress note')} style={{ flex: 1 }} />
               <button className="btn small" type="submit">
                 {tr('Update progress')}
               </button>

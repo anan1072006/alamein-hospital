@@ -31,7 +31,7 @@ export default async function AdminUsers({
         <div>
           <div className="crumb">{tr('Administration / Users')}</div>
           <h1>{tr('User accounts')}</h1>
-          <p>{tr('Process 1.0 and 11.0 · accounts, roles and suspension')}</p>
+          <p>{tr('Accounts, roles and suspension.')}</p>
         </div>
       </div>
 
