@@ -33,10 +33,10 @@ export default async function AdminComplaints({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Total" v={complaints.length} d="all time" />
-        <Stat k="Open" v={complaints.filter((c) => c.status === 'OPEN').length} d="not yet reviewed" />
-        <Stat k="Escalated" v={complaints.filter((c) => c.status === 'ESCALATED').length} d="past 48 hours" />
-        <Stat k="Resolved" v={complaints.filter((c) => ['RESOLVED', 'CLOSED'].includes(c.status)).length} d="with resolution note" />
+        <Stat k={tr('Total')} v={complaints.length} d={tr('all time')} />
+        <Stat k={tr('Open')} v={complaints.filter((c) => c.status === 'OPEN').length} d={tr('not yet reviewed')} />
+        <Stat k={tr('Escalated')} v={complaints.filter((c) => c.status === 'ESCALATED').length} d={tr('past 48 hours')} />
+        <Stat k={tr('Resolved')} v={complaints.filter((c) => ['RESOLVED', 'CLOSED'].includes(c.status)).length} d={tr('with resolution note')} />
       </div>
 
       <div className="card">

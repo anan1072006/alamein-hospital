@@ -65,10 +65,10 @@ export default async function ManageComplaints({
       ) : null}
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Open" v={all.filter((c) => c.status === 'OPEN').length} d="awaiting review" />
-        <Stat k="Escalated" v={all.filter((c) => c.status === 'ESCALATED').length} d="past 48 hours" />
-        <Stat k="Resolved" v={all.filter((c) => ['RESOLVED', 'CLOSED'].includes(c.status)).length} d="closed cases" />
-        <Stat k="With actions" v={all.filter((c) => c.actions.length > 0).length} d="linked to improvement work" />
+        <Stat k={tr('Open')} v={all.filter((c) => c.status === 'OPEN').length} d={tr('awaiting review')} />
+        <Stat k={tr('Escalated')} v={all.filter((c) => c.status === 'ESCALATED').length} d={tr('past 48 hours')} />
+        <Stat k={tr('Resolved')} v={all.filter((c) => ['RESOLVED', 'CLOSED'].includes(c.status)).length} d={tr('closed cases')} />
+        <Stat k={tr('With actions')} v={all.filter((c) => c.actions.length > 0).length} d={tr('linked to improvement work')} />
       </div>
 
       {complaints.length === 0 ? (
@@ -83,7 +83,7 @@ export default async function ManageComplaints({
               <div className="split" style={{ marginBottom: 8 }}>
                 <b>{c.subject}</b>
                 <Badge value={c.status} />
-                <span className="badge mute">{c.category}</span>
+                <span className="badge mute">{tr(c.category)}</span>
                 <span className="badge mute">{c.priority}</span>
                 <span className="small muted right">
                   {c.reference} · {c.clinic.name} · filed {fmtDateTime(c.createdAt)}

@@ -48,7 +48,7 @@ export default async function TerminalsPage({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/reception">{tr('Front desk')}</Link> / Terminals
+            <Link href="/reception">{tr('Front desk')}</Link> / {tr('Terminals')}
           </div>
           <h1>{tr('Multi-clinic terminal coordination')}</h1>
           <p>{tr('Process 14.0 · FR4.1 capacity grid, FR4.2 re-routing, FR4.3 status alerts, FR4.4 transfer metrics')}</p>
@@ -58,14 +58,14 @@ export default async function TerminalsPage({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Terminals" v={terminals.length} d={`${openTerminals.length} open`} />
+        <Stat k={tr('Terminals')} v={terminals.length} d={`${openTerminals.length} open`} />
         <Stat
-          k="Closed desks"
+          k={tr('Closed desks')}
           v={terminals.filter((t) => t.status === 'CLOSED').length}
-          d="not accepting patients"
+          d={tr('not accepting patients')}
         />
-        <Stat k="Waiting now" v={waiting.length} d="across all clinics" />
-        <Stat k="Transfers today" v={transfers.length} d="walk-ins re-routed" />
+        <Stat k={tr('Waiting now')} v={waiting.length} d={tr('across all clinics')} />
+        <Stat k={tr('Transfers today')} v={transfers.length} d={tr('walk-ins re-routed')} />
       </div>
 
       {terminals.some((t) => t.status === 'CLOSED') ? (

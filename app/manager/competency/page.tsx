@@ -24,7 +24,7 @@ export default async function CompetencyPage({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/manager">{tr('Department')}</Link> / Competency
+            <Link href="/manager">{tr('Department')}</Link> / {tr('Competency')}
           </div>
           <h1>{tr('Clinical competency and privileges')}</h1>
           <p>{tr('FR11.1–FR11.4 · annual scores, procedure privileges and training gaps')}</p>
@@ -34,13 +34,13 @@ export default async function CompetencyPage({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Staff assessed" v={rows.length} d={`${year} cycle`} />
-        <Stat k="Active privileges" v={rows.filter((r) => r.privilege === 'ACTIVE').length} d="cleared to practise" />
-        <Stat k="Restricted" v={rows.filter((r) => r.privilege !== 'ACTIVE').length} d="need review" />
+        <Stat k={tr('Staff assessed')} v={rows.length} d={`${year} cycle`} />
+        <Stat k={tr('Active privileges')} v={rows.filter((r) => r.privilege === 'ACTIVE').length} d={tr('cleared to practise')} />
+        <Stat k={tr('Restricted')} v={rows.filter((r) => r.privilege !== 'ACTIVE').length} d={tr('need review')} />
         <Stat
-          k="Average score"
+          k={tr('Average score')}
           v={rows.length ? Math.round(rows.reduce((s, r) => s + r.score, 0) / rows.length) : 0}
-          d="out of 100"
+          d={tr('out of 100')}
         />
       </div>
 
@@ -74,7 +74,7 @@ export default async function CompetencyPage({
                     <td>
                       <Badge
                         value={r.privilege === 'ACTIVE' ? 'PAID' : r.privilege === 'RESTRICTED' ? 'FAILED' : 'PENDING'}
-                        text={r.privilege}
+                        text={tr(r.privilege)}
                       />
                     </td>
                     <td className="small">{r.requiredModule ?? '—'}</td>

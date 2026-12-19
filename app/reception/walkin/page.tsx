@@ -49,7 +49,7 @@ export default async function WalkInPage({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/reception">{tr('Front desk')}</Link> / Walk-in
+            <Link href="/reception">{tr('Front desk')}</Link> / {tr('Walk-in')}
           </div>
           <h1>{tr('Walk-in registration')}</h1>
           <p>{tr('Process 4.0 · steps 4.1 to 4.6 · FR20.1–FR20.4')}</p>

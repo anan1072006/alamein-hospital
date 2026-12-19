@@ -40,7 +40,7 @@ export default async function CashDesk({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/reception">{tr('Front desk')}</Link> / Cash desk
+            <Link href="/reception">{tr('Front desk')}</Link> / {tr('Cash desk')}
           </div>
           <h1>{tr('Cash desk')}</h1>
           <p>{tr('Process 5.0 Manage Payment Transactions · step 5.4 Process Reception Cash')}</p>
@@ -50,9 +50,9 @@ export default async function CashDesk({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g3" style={{ marginBottom: 16 }}>
-        <Stat k="Cash collected" v={money(cash?._sum.amount ?? 0)} d={`${cash?._count._all ?? 0} cash payments`} />
-        <Stat k="Online collected" v={money(online?._sum.amount ?? 0)} d={`${online?._count._all ?? 0} card payments`} />
-        <Stat k="Awaiting collection" v={pending.length} d="pending or failed" />
+        <Stat k={tr('Cash collected')} v={money(cash?._sum.amount ?? 0)} d={`${cash?._count._all ?? 0} cash payments`} />
+        <Stat k={tr('Online collected')} v={money(online?._sum.amount ?? 0)} d={`${online?._count._all ?? 0} card payments`} />
+        <Stat k={tr('Awaiting collection')} v={pending.length} d={tr('pending or failed')} />
       </div>
 
       <div className="card">

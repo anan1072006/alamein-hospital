@@ -380,3 +380,159 @@ Backend: `app/api/tickets/reschedule/route.ts`, `app/api/tickets/cancel/route.ts
 teal accent for anything good and amber or red for anything that needs attention. The dashboard opens with the
 patient's experience — the five PCC dimensions and what patients actually said — and the operational numbers
 sit below it, because the project is about the patient's voice driving improvement, not about counting tickets."
+
+---
+
+## Part 2 — the pages grouped in the first pass
+
+The sections above follow the demo route. These are the remaining screens, same pattern: what it does, the route, the table.
+
+### Sign in — `/`
+
+**What it does.** The entry page. It posts the email and password to the login route, which checks the bcrypt hash, creates a session row and redirects by role.
+
+**Route.** `/api/auth/login`
+
+**Tables.** `User`, `Session`
+
+**Say.** "This is the front door: the route finds the account, compares the password against the bcrypt hash, and writes a session token."
+
+### Register — `/register`
+
+**What it does.** Creates a patient account and sends a six-digit code. The account is created but stays unverified until the code is entered.
+
+**Route.** `/api/auth/register`
+
+**Tables.** `User`
+
+**Say.** "The form writes a new user row with a hashed password and an unverified flag, then hands over to the verify screen."
+
+### Verify — `/verify`
+
+**What it does.** Takes the six-digit code, marks the account verified, and offers to resend a code.
+
+**Route.** `/api/auth/verify`, `/api/auth/resend-otp`
+
+**Tables.** `User`
+
+**Say.** "This is the one place that flips the verified flag, which is why an unverified patient cannot book."
+
+### Password recovery — `/forgot` and `/reset`
+
+**What it does.** Forgot creates a single-use reset token valid for 30 minutes; reset consumes it, changes the password and clears every other session.
+
+**Route.** `/api/auth/forgot`, `/api/auth/reset`
+
+**Tables.** `PasswordReset`, `User`, `Session`
+
+**Say.** "Two routes, two tables: the first writes a reset row, the second reads it, marks it used and rewrites the password hash."
+
+### My documents — `/patient/documents`
+
+**What it does.** Identity documents. The file is checked for type and size before it is stored, and the record keeps the type, size and upload time.
+
+**Route.** `/api/documents`
+
+**Tables.** `Document`
+
+**Say.** "The upload route validates the file first, then writes a document row tied to the patient."
+
+### Notifications — `/patient/notifications`
+
+**What it does.** Every status change on a complaint or a ticket lands here. Marking them read is a write.
+
+**Route.** `/api/notifications/read`
+
+**Tables.** `Notification`
+
+**Say.** "Notifications are written by the complaint routes, and this page is where the patient reads them."
+
+### Consultation history — `/patient/consultations` and `/patient/consultations/[id]`
+
+**What it does.** The list of past visits with a search over doctor, diagnosis and date, and a printable summary per visit.
+
+**Route.** read-only
+
+**Tables.** `QueueTicket`, `Consultation`
+
+**Say.** "This page is a pure read: it joins the ticket to its consultation and prints what the doctor wrote."
+
+### Terminals — `/reception/terminals`
+
+**What it does.** The desks of every clinic, how loaded each one is, and the transfers of walk-ins between them when a desk is closed.
+
+**Route.** `/api/terminal/status`, `/api/terminal/transfer`
+
+**Tables.** `Terminal`, `QueueTicket`, `TerminalTransfer`
+
+**Say.** "Two writes live here: opening or closing a desk, and moving a waiting walk-in to another desk, which also records the transfer."
+
+### Shift report — `/reception/report`
+
+**What it does.** What happened on the receptionist's shift: tickets handled, walk-in profiles created, average visit, transfers, and a CSV or Excel download.
+
+**Route.** read-only, plus the export links
+
+**Tables.** `QueueTicket`, `TerminalTransfer`, `User`
+
+**Say.** "This page only reads, and the download is the same numbers written out as a file."
+
+### Rosters — `/manager/roster`
+
+**What it does.** Who is on shift in each clinic, and which clinics have no cover at all.
+
+**Route.** read-only
+
+**Tables.** `Clinic`, `RosterShift`
+
+**Say.** "The roster table is what the staffing alert on the dashboard reads, so a gap here shows up there."
+
+### Competency — `/manager/competency`
+
+**What it does.** Annual clinical scores, procedure privileges and the training gaps that follow from a score under 80.
+
+**Route.** read-only
+
+**Tables.** `Competency`
+
+**Say.** "The page turns scores into a gap list: anyone under 80 or without an active privilege is flagged."
+
+### Safety audits — `/manager/safety`
+
+**What it does.** The clinical safety audits of the department, their findings, severity and score against the accreditation threshold.
+
+**Route.** read-only
+
+**Tables.** `SafetyAudit`
+
+**Say.** "Each audit row carries its own findings and score, and the page compares the score with the threshold."
+
+### Printable report — `/manager/report`
+
+**What it does.** The departmental quality report on one page, meant to be printed or saved as a PDF from the browser.
+
+**Route.** read-only
+
+**Tables.** `Clinic`, `Complaint`, `Feedback`, `QualityAction`
+
+**Say.** "It is the dashboard's numbers arranged for paper, with no writes at all."
+
+### All tickets — `/admin/tickets`
+
+**What it does.** Every ticket in every clinic with filters by clinic, date and status.
+
+**Route.** read-only
+
+**Tables.** `QueueTicket`
+
+**Say.** "The administrator sees the same rows the receptionist sees, without the clinic restriction."
+
+### All complaints — `/admin/complaints`
+
+**What it does.** Every complaint across departments, including the escalation state that a department manager only sees for their own department.
+
+**Route.** read-only
+
+**Tables.** `Complaint`
+
+**Say.** "This is the widest read in the app, and it is still read-only."

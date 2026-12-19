@@ -86,11 +86,11 @@ export default async function FeedbackReport({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Responses" v={feedback.length} d={clinicId ? 'selected clinic' : 'all clinics'} />
-        <Stat k="Average overall" v={avg(feedback.map((f) => f.overall)) + ' / 5'} d="weighted by response" />
-        <Stat k="Low scores" v={lowCount} d={`${pct(lowCount, feedback.length)}% at or below 2.5`} />
+        <Stat k={tr('Responses')} v={feedback.length} d={clinicId ? 'selected clinic' : 'all clinics'} />
+        <Stat k={tr('Average overall')} v={avg(feedback.map((f) => f.overall)) + ' / 5'} d={tr('weighted by response')} />
+        <Stat k={tr('Low scores')} v={lowCount} d={`${pct(lowCount, feedback.length)}% at or below 2.5`} />
         <Stat
-          k="Weakest dimension"
+          k={tr('Weakest dimension')}
           v={[...dimensionAvg].sort((a, b) => a.value - b.value)[0]?.value ?? '—'}
           d={[...dimensionAvg].sort((a, b) => a.value - b.value)[0]?.label ?? ''}
         />

@@ -69,10 +69,10 @@ export default async function AdminOverview({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Registered patients" v={patients.length} d={`${verified.length} verified`} />
-        <Stat k="Adoption" v={pct(activePatients.length, patients.length) + '%'} d={`${activePatients.length} booked at least once`} />
-        <Stat k="Tickets" v={tickets.length} d={`${tickets.filter((t) => t.queueDate === today).length} today`} />
-        <Stat k="Revenue collected" v={'EGP ' + revenue.toLocaleString('en-US')} d={`${payments.length} payments`} />
+        <Stat k={tr('Registered patients')} v={patients.length} d={`${verified.length} verified`} />
+        <Stat k={tr('Adoption')} v={pct(activePatients.length, patients.length) + '%'} d={`${activePatients.length} booked at least once`} />
+        <Stat k={tr('Tickets')} v={tickets.length} d={`${tickets.filter((t) => t.queueDate === today).length} today`} />
+        <Stat k={tr('Revenue collected')} v={'EGP ' + revenue.toLocaleString('en-US')} d={`${payments.length} payments`} />
       </div>
 
       <div className="grid g2">

@@ -43,10 +43,10 @@ export default async function AdminTickets({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Tickets" v={tickets.length} d={date || 'all dates'} />
-        <Stat k="Walk-ins" v={tickets.filter((t) => t.type === 'WALKIN').length} d="registered at reception" />
-        <Stat k="Completed" v={tickets.filter((t) => t.status === 'COMPLETED').length} d="visits closed" />
-        <Stat k="Collected" v={money(paid.reduce((s, t) => s + (t.payment?.amount ?? 0), 0))} d={`${paid.length} paid`} />
+        <Stat k={tr('Tickets')} v={tickets.length} d={date || 'all dates'} />
+        <Stat k={tr('Walk-ins')} v={tickets.filter((t) => t.type === 'WALKIN').length} d={tr('registered at reception')} />
+        <Stat k={tr('Completed')} v={tickets.filter((t) => t.status === 'COMPLETED').length} d={tr('visits closed')} />
+        <Stat k={tr('Collected')} v={money(paid.reduce((s, t) => s + (t.payment?.amount ?? 0), 0))} d={`${paid.length} paid`} />
       </div>
 
       <div className="card">
@@ -76,7 +76,7 @@ export default async function AdminTickets({
                     <td className="small">{t.patient.fullName}</td>
                     <td className="small">{t.clinic.name}</td>
                     <td>
-                      <Badge value={t.type === 'WALKIN' ? 'PENDING' : 'BOOKED'} text={t.type === 'WALKIN' ? 'Walk-in' : 'Booked'} />
+                      <Badge value={t.type === 'WALKIN' ? 'PENDING' : 'BOOKED'} text={t.type === 'WALKIN' ? tr('Walk-in') : tr('Booked')} />
                     </td>
                     <td>
                       <Badge value={t.status} />

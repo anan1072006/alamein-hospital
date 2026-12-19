@@ -40,7 +40,7 @@ export default async function RosterPage({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/manager">{tr('Department')}</Link> / Rosters
+            <Link href="/manager">{tr('Department')}</Link> / {tr('Rosters')}
           </div>
           <h1>{tr('Shift rosters and staff availability')}</h1>
           <p>FR10.1–FR10.4 · {date}</p>
@@ -65,10 +65,10 @@ export default async function RosterPage({
       )}
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Shifts today" v={shifts.length} d={date} />
-        <Stat k="Clinics covered" v={covered.size} d={`of ${clinics.length}`} />
-        <Stat k="Doctors on shift" v={shifts.filter((s) => s.role === 'DOCTOR').length} d="clinical cover" />
-        <Stat k="Nurses on shift" v={shifts.filter((s) => s.role === 'NURSE').length} d="nursing cover" />
+        <Stat k={tr('Shifts today')} v={shifts.length} d={date} />
+        <Stat k={tr('Clinics covered')} v={covered.size} d={`of ${clinics.length}`} />
+        <Stat k={tr('Doctors on shift')} v={shifts.filter((s) => s.role === 'DOCTOR').length} d={tr('clinical cover')} />
+        <Stat k={tr('Nurses on shift')} v={shifts.filter((s) => s.role === 'NURSE').length} d={tr('nursing cover')} />
       </div>
 
       <div className="card">
@@ -99,7 +99,7 @@ export default async function RosterPage({
                       {s.startTime}–{s.endTime}
                     </td>
                     <td>
-                      <Badge value="PAID" text={s.status} />
+                      <Badge value="PAID" text={tr(s.status)} />
                     </td>
                   </tr>
                 ))}

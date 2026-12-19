@@ -44,7 +44,7 @@ export default async function TicketPage({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/patient">{tr('Patient portal')}</Link> / Ticket
+            <Link href="/patient">{tr('Patient portal')}</Link> / {tr('Ticket')}
           </div>
           <h1>{ticket.clinic.name}</h1>
           <p>

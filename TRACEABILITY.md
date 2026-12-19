@@ -10,6 +10,16 @@ written down. There are no open "missing" items.
 
 ---
 
+## Range-only identifiers
+
+`FR17`, `FR19`, `FR22` and `FR24` appear in PM1 only inside a range ("FR17–FR19 … FR22–FR24") and `FR21.4`
+only as a cross-reference on the doctor's sequence diagram; PM1 itself says that only the lower-level ids
+listed in its sections are traced. Every one of those lower-level ids is in the table above, so nothing is
+skipped: there is simply no separate requirement row to map for the five parent ids.
+
+---
+
+
 ## Not in PM1, but part of the deliverable
 
 - **Guarded seed route** — `/api/seed`, GET or POST with `?secret=` or the `x-seed-secret` header. It runs

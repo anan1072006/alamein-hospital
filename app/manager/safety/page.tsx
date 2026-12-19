@@ -29,7 +29,7 @@ export default async function SafetyPage({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/manager">{tr('Department')}</Link> / Safety audits
+            <Link href="/manager">{tr('Department')}</Link> / {tr('Safety audits')}
           </div>
           <h1>{tr('Clinical safety audits')}</h1>
           <p>FR12.1–FR12.4 · findings, severity and accreditation threshold ({ACCREDITATION_THRESHOLD})</p>
@@ -46,13 +46,13 @@ export default async function SafetyPage({
       ) : null}
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Audits" v={audits.length} d="recorded" />
-        <Stat k="Below threshold" v={below.length} d={`score under ${ACCREDITATION_THRESHOLD}`} />
-        <Stat k="Critical findings" v={audits.filter((a) => a.severity === 'CRITICAL' || a.severity === 'HIGH').length} d="high or critical" />
+        <Stat k={tr('Audits')} v={audits.length} d="recorded" />
+        <Stat k={tr('Below threshold')} v={below.length} d={`score under ${ACCREDITATION_THRESHOLD}`} />
+        <Stat k={tr('Critical findings')} v={audits.filter((a) => a.severity === 'CRITICAL' || a.severity === 'HIGH').length} d={tr('high or critical')} />
         <Stat
-          k="Average score"
+          k={tr('Average score')}
           v={audits.length ? Math.round(audits.reduce((s, a) => s + a.score, 0) / audits.length) : 0}
-          d="across clinics"
+          d={tr('across clinics')}
         />
       </div>
 

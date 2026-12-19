@@ -29,7 +29,7 @@ export default async function QueueBoard({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/reception">{tr('Front desk')}</Link> / Queue board
+            <Link href="/reception">{tr('Front desk')}</Link> / {tr('Queue board')}
           </div>
           <h1>{tr('Queue board')}</h1>
           <p>{tr('Process 6.0 Manage Clinic Attendance and Patient Presence · FR21.2 chronological order')}</p>

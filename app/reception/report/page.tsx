@@ -44,7 +44,7 @@ export default async function ShiftReport({
       <div className="page-head">
         <div>
           <div className="crumb">
-            <Link href="/reception">{tr('Front desk')}</Link> / Shift report
+            <Link href="/reception">{tr('Front desk')}</Link> / {tr('Shift report')}
           </div>
           <h1>{tr('End-of-shift report')}</h1>
           <p>FR3.3 operational efficiency · {date}</p>
@@ -62,10 +62,10 @@ export default async function ShiftReport({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Tickets handled" v={tickets.length} d={date} />
-        <Stat k="Walk-in profiles created" v={walkins} d="all time" />
-        <Stat k="Average visit" v={avgMinutes + ' min'} d="from booking to completion" />
-        <Stat k="Terminal transfers" v={transfers} d="re-routed walk-ins" />
+        <Stat k={tr('Tickets handled')} v={tickets.length} d={date} />
+        <Stat k={tr('Walk-in profiles created')} v={walkins} d={tr('all time')} />
+        <Stat k={tr('Average visit')} v={avgMinutes + ' min'} d={tr('from booking to completion')} />
+        <Stat k={tr('Terminal transfers')} v={transfers} d={tr('re-routed walk-ins')} />
       </div>
 
       <div className="grid g2">

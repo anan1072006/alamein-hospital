@@ -70,10 +70,10 @@ export default async function ReceptionPage({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Tickets today" v={tickets.length} d={`${walkins.length} walk-ins`} />
-        <Stat k="Waiting now" v={waiting.length} d="in all clinics" />
-        <Stat k="Cash to collect" v={pendingCash.length} d="pending at the desk" />
-        <Stat k="Collected (24h)" v={money(paidToday._sum.amount ?? 0)} d={`${paidToday._count._all} payments`} />
+        <Stat k={tr('Tickets today')} v={tickets.length} d={`${walkins.length} walk-ins`} />
+        <Stat k={tr('Waiting now')} v={waiting.length} d={tr('in all clinics')} />
+        <Stat k={tr('Cash to collect')} v={pendingCash.length} d={tr('pending at the desk')} />
+        <Stat k={tr('Collected (24h)')} v={money(paidToday._sum.amount ?? 0)} d={`${paidToday._count._all} payments`} />
       </div>
 
       <div className="grid g2">

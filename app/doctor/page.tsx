@@ -56,13 +56,13 @@ export default async function DoctorQueue({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="In queue" v={active.length} d={date} />
-        <Stat k="Seen today" v={completed.length} d="completed visits" />
-        <Stat k="Summaries written" v={tickets.filter((t) => t.consultation).length} d="consultation records" />
+        <Stat k={tr('In queue')} v={active.length} d={date} />
+        <Stat k={tr('Seen today')} v={completed.length} d={tr('completed visits')} />
+        <Stat k={tr('Summaries written')} v={tickets.filter((t) => t.consultation).length} d={tr('consultation records')} />
         <Stat
-          k="Unpaid"
+          k={tr('Unpaid')}
           v={tickets.filter((t) => t.payment && t.payment.status !== 'PAID').length}
-          d="patients to send to the desk"
+          d={tr('patients to send to the desk')}
         />
       </div>
 

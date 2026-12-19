@@ -47,10 +47,10 @@ export default async function ActionsPage({
       <Alert ok={searchParams.ok} err={searchParams.err} />
 
       <div className="grid g4" style={{ marginBottom: 16 }}>
-        <Stat k="Total actions" v={actions.length} d="across all departments" />
-        <Stat k="In progress" v={inProgress} d="being implemented" />
-        <Stat k="Completed" v={done} d="closed with evidence" />
-        <Stat k="Implementation rate" v={rate + '%'} d={rate >= 80 ? 'target met' : 'below the 80% target'} />
+        <Stat k={tr('Total actions')} v={actions.length} d={tr('across all departments')} />
+        <Stat k={tr('In progress')} v={inProgress} d={tr('being implemented')} />
+        <Stat k={tr('Completed')} v={done} d={tr('closed with evidence')} />
+        <Stat k={tr('Implementation rate')} v={rate + '%'} d={rate >= 80 ? 'target met' : 'below the 80% target'} />
       </div>
 
       <div className="card">
