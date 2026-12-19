@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reception desk · Alamein Hospital prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto-bar">
+  <b>Alamein Hospital · clickable prototype</b>
+  <span>Reception desk</span>
+  <span style="margin-left:auto;display:flex;gap:12px;align-items:center">
+    <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button>
+    <a href="index.html">All screens</a>
+  </span>
+</div>
+<div class="proto-map"><a href="index.html" class="">Start</a><a href="login.html" class="">Sign in</a><a href="register.html" class="">Register + OTP</a><a href="patient-dashboard.html" class="">Patient</a><a href="patient-book.html" class="">Booking</a><a href="patient-ticket.html" class="">Ticket</a><a href="patient-pay.html" class="">Payment</a><a href="patient-feedback.html" class="">Feedback</a><a href="patient-complaints.html" class="">Complaints</a><a href="patient-complaint-detail.html" class="">Complaint status</a><a href="reception-desk.html" class="here">Reception</a><a href="reception-walkin.html" class="">Walk-in</a><a href="reception-queue.html" class="">Queue</a><a href="reception-cash.html" class="">Cash desk</a><a href="doctor-queue.html" class="">Doctor</a><a href="manager-dashboard.html" class="">Manager</a><a href="manager-feedback.html" class="">Report</a><a href="manager-complaints.html" class="">Complaints mgmt</a><a href="manager-actions.html" class="">Actions</a><a href="admin-overview.html" class="">Admin</a><a href="admin-users.html" class="">Users</a><a href="reception-terminals.html" class="">Terminals</a><a href="reception-shift-report.html" class="">Shift report</a><a href="patient-documents.html" class="">Documents</a><a href="patient-notifications.html" class="">Notifications</a><a href="patient-history.html" class="">History</a><a href="manager-roster.html" class="">Rosters</a><a href="manager-safety.html" class="">Safety</a><a href="forgot.html" class="">Password recovery</a><a href="reset.html" class="">New password</a></div>
+<div class="app" style="grid-template-columns:248px 1fr;min-height:auto">
+  <aside class="sidebar" style="height:auto;position:static;border-radius:0">
+        <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div>
+        <div class="who"><b>Mona Adel</b>Receptionist</div>
+        <nav class="nav"><a href="reception-desk.html" class="active">Desk overview</a><a href="reception-walkin.html" class="">Walk-in registration</a><a href="reception-queue.html" class="">Queue board</a><a href="reception-cash.html" class="">Cash desk</a><a href="reception-terminals.html" class="">Terminals</a><a href="reception-shift-report.html" class="">Shift report</a></nav>
+        <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div>
+      </aside>
+  <main class="main">
+    
+    
+<div class="page-head"><div><div class="crumb">Front desk</div><h1>Reception desk</h1><p>2026-12-19 · process 4.0 and 13.0</p></div><div class="split"><a class="btn secondary" href="reception-queue.html">Queue board</a><a class="btn" href="reception-walkin.html">Register a walk-in</a></div></div>
+<div class="grid g4" style="margin-bottom:16px">
+  <div class="stat"><div class="k">Tickets today</div><div class="v">14</div><div class="d">5 walk-ins</div></div>
+  <div class="stat"><div class="k">Waiting now</div><div class="v">4</div><div class="d">in all clinics</div></div>
+  <div class="stat"><div class="k">Cash to collect</div><div class="v">2</div><div class="d">pending at the desk</div></div>
+  <div class="stat"><div class="k">Collected (24h)</div><div class="v">EGP 1,850</div><div class="d">9 payments</div></div>
+</div>
+<div class="grid g2">
+  <div class="card"><h3>Queue load by clinic</h3>
+    <table class="table"><thead><tr><th>Clinic</th><th>Waiting</th><th>Total</th></tr></thead><tbody>
+      <tr><td>Cardiology Clinic</td><td>2</td><td>4</td></tr>
+      <tr><td>Dermatology Clinic</td><td>1</td><td>2</td></tr>
+      <tr><td>Pediatrics Clinic</td><td>1</td><td>4</td></tr>
+      <tr><td>Orthopedics Clinic</td><td>0</td><td>2</td></tr>
+      <tr><td>Internal Medicine Clinic</td><td>0</td><td>2</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card"><h3>Cash waiting to be collected</h3>
+    <table class="table"><thead><tr><th>Ticket</th><th>Patient</th><th>Amount</th><th></th></tr></thead><tbody>
+      <tr><td class="mono">Q-PED-1219-005</td><td>Mostafa Adel Rashed<div class="small muted">Pediatrics Clinic</div></td><td>EGP 150</td><td><a class="btn small" href="reception-cash.html">Collect</a></td></tr>
+      <tr><td class="mono">Q-ORTH-1219-003</td><td>Karim Tarek Fouad<div class="small muted">Orthopedics Clinic</div></td><td>EGP 250</td><td><a class="btn small" href="reception-cash.html">Collect</a></td></tr>
+    </tbody></table>
+  </div>
+</div>
+<div class="card"><h3>Today&apos;s tickets</h3>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>#</th><th>Ticket</th><th>Patient</th><th>Clinic</th><th>Slot</th><th>Type</th><th>Status</th><th>Payment</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="mono">Q-CARD-1219-001</td><td>Omar Khaled Hassan<div class="small muted">0111 222 3355</div></td><td>Cardiology Clinic</td><td>09:00</td><td><span class="badge info">Booked</span></td><td><span class="badge ok">COMPLETED</span></td><td><span class="badge ok">PAID</span></td></tr>
+      <tr><td>2</td><td class="mono">Q-CARD-1219-002</td><td>Mariam Samir Youssef<div class="small muted">0111 222 3366</div></td><td>Cardiology Clinic</td><td>09:15</td><td><span class="badge info">Booked</span></td><td><span class="badge warn">SERVING</span></td><td><span class="badge ok">PAID</span></td></tr>
+      <tr><td>3</td><td class="mono">Q-CARD-1219-003</td><td>Nour Hany Abdelaziz<div class="small muted">0111 222 3377</div></td><td>Cardiology Clinic</td><td>09:30</td><td><span class="badge info">Booked</span></td><td><span class="badge info">WAITING</span></td><td><span class="badge ok">PAID</span></td></tr>
+      <tr><td>4</td><td class="mono">Q-CARD-1219-004</td><td>Karim Tarek Fouad<div class="small muted">0111 222 3388</div></td><td>Cardiology Clinic</td><td>—</td><td><span class="badge warn">Walk-in</span></td><td><span class="badge info">WAITING</span></td><td><span class="badge warn">PENDING</span></td></tr>
+    </tbody>
+  </table></div>
+</div>
+  </main>
+</div>
+<script>
+  // Same cookie name as the app: the prototype remembers the choice per browser.
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('alamein-theme'); } catch (e) {}
+    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+    var btn = document.getElementById('themeToggle');
+    function label() {
+      btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('alamein-theme', next); } catch (e) {}
+      label();
+    });
+  })();
+</script>
+</body>
+</html>

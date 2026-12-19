@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My complaints · Alamein Hospital prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="proto-bar">
+  <b>Alamein Hospital · clickable prototype</b>
+  <span>My complaints</span>
+  <span style="margin-left:auto;display:flex;gap:12px;align-items:center">
+    <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button>
+    <a href="index.html">All screens</a>
+  </span>
+</div>
+<div class="proto-map"><a href="index.html" class="">Start</a><a href="login.html" class="">Sign in</a><a href="register.html" class="">Register + OTP</a><a href="patient-dashboard.html" class="">Patient</a><a href="patient-book.html" class="">Booking</a><a href="patient-ticket.html" class="">Ticket</a><a href="patient-pay.html" class="">Payment</a><a href="patient-feedback.html" class="">Feedback</a><a href="patient-complaints.html" class="here">Complaints</a><a href="patient-complaint-detail.html" class="">Complaint status</a><a href="reception-desk.html" class="">Reception</a><a href="reception-walkin.html" class="">Walk-in</a><a href="reception-queue.html" class="">Queue</a><a href="reception-cash.html" class="">Cash desk</a><a href="doctor-queue.html" class="">Doctor</a><a href="manager-dashboard.html" class="">Manager</a><a href="manager-feedback.html" class="">Report</a><a href="manager-complaints.html" class="">Complaints mgmt</a><a href="manager-actions.html" class="">Actions</a><a href="admin-overview.html" class="">Admin</a><a href="admin-users.html" class="">Users</a><a href="reception-terminals.html" class="">Terminals</a><a href="reception-shift-report.html" class="">Shift report</a><a href="patient-documents.html" class="">Documents</a><a href="patient-notifications.html" class="">Notifications</a><a href="patient-history.html" class="">History</a><a href="manager-roster.html" class="">Rosters</a><a href="manager-safety.html" class="">Safety</a><a href="forgot.html" class="">Password recovery</a><a href="reset.html" class="">New password</a></div>
+<div class="app" style="grid-template-columns:248px 1fr;min-height:auto">
+  <aside class="sidebar" style="height:auto;position:static;border-radius:0">
+        <div class="brand"><span class="dot">✚</span><span>Alamein Hospital</span></div>
+        <div class="who"><b>Sara Ahmed Ibrahim</b>Patient</div>
+        <nav class="nav"><a href="patient-dashboard.html" class="">Dashboard</a><a href="patient-book.html" class="">Book a queue slot</a><a href="patient-ticket.html" class="">My ticket</a><a href="patient-feedback.html" class="">Give feedback</a><a href="patient-complaints.html" class="active">My complaints</a><a href="patient-history.html" class="">Consultation history</a><a href="patient-documents.html" class="">My documents</a><a href="patient-notifications.html" class="">Notifications</a></nav>
+        <div class="foot"><a class="btn secondary small block" href="login.html">Sign out</a></div>
+      </aside>
+  <main class="main">
+    <div class="proto-note">Process 9.0 Manage Patient Complaints. FR16.5: a complaint still unresolved 48 hours after submission is escalated to the department manager and the escalation is timestamped.</div>
+    
+<div class="page-head"><div><div class="crumb">Patient portal / Complaints</div><h1>Complaints</h1><p>Process 9.0 · FR16.1–FR16.5</p></div></div>
+<div class="card">
+  <h3>My complaints</h3>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Reference</th><th>Subject</th><th>Clinic</th><th>Filed</th><th>Status</th><th>48h deadline</th><th></th></tr></thead>
+    <tbody>
+      <tr><td class="mono">CMP-00001</td><td>Waited two hours past my appointment slot</td><td>Cardiology Clinic</td><td>2026-12-16 10:15</td><td><span class="badge bad">ESCALATED</span></td><td><span class="badge bad">overdue</span></td><td><a class="btn secondary small" href="patient-complaint-detail.html">Track</a></td></tr>
+      <tr><td class="mono">CMP-00004</td><td>Charged twice for the same visit</td><td>Orthopedics Clinic</td><td>2026-12-15 09:40</td><td><span class="badge bad">OPEN</span></td><td><span class="small">9.5 h left</span></td><td><a class="btn secondary small" href="patient-complaint-detail.html">Track</a></td></tr>
+      <tr><td class="mono">CMP-00007</td><td>Prescription was written for the wrong dose</td><td>Pediatrics Clinic</td><td>2026-12-07 12:05</td><td><span class="badge ok">RESOLVED</span></td><td><span class="muted small">met</span></td><td><a class="btn secondary small" href="patient-complaint-detail.html">View</a></td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="card">
+  <h3>File a new complaint</h3>
+  <p class="hint">You get a reference number immediately. If the complaint is still open after 48 hours it is escalated automatically.</p>
+  <div class="row">
+    <div class="field"><label class="label">Clinic</label><select class="input"><option>Cardiology Clinic — Cardiology</option></select></div>
+    <div class="field"><label class="label">Category</label><select class="input"><option>Waiting time</option><option>Staff conduct</option><option>Communication</option><option>Cleanliness</option><option>Billing</option><option>Accessibility</option><option>Clinical care</option></select></div>
+  </div>
+  <div class="row">
+    <div class="field"><label class="label">Subject</label><input class="input" value="Long wait at the cardiology desk"></div>
+    <div class="field"><label class="label">Priority</label><select class="input"><option>Low</option><option selected>Normal</option><option>High</option></select></div>
+  </div>
+  <div class="field"><label class="label">What happened?</label><textarea class="input">My appointment was at 10:00 but I was seen after 12:00 and nobody explained the delay.</textarea></div>
+  <a class="btn" href="patient-complaint-detail.html">Submit complaint</a>
+</div>
+  </main>
+</div>
+<script>
+  // Same cookie name as the app: the prototype remembers the choice per browser.
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem('alamein-theme'); } catch (e) {}
+    if (saved === 'dark') root.setAttribute('data-theme', 'dark');
+    var btn = document.getElementById('themeToggle');
+    function label() {
+      btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+    label();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('alamein-theme', next); } catch (e) {}
+      label();
+    });
+  })();
+</script>
+</body>
+</html>

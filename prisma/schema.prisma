@@ -1,0 +1,450 @@
+// ============================================================
+// Patient-Centered Care Quality Improvement Platform (Alamein Hospital)
+// CSE251 Software Engineering - Project Bonus
+// Postgres schema. Every DFD data store maps to at least one table.
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATIENT
+  RECEPTIONIST
+  DOCTOR
+  NURSE
+  MANAGER
+  ADMIN
+}
+
+enum TicketType {
+  BOOKED
+  WALKIN
+}
+
+enum TicketStatus {
+  WAITING
+  CALLED
+  SERVING
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  ONLINE
+  CASH
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ComplaintStatus {
+  OPEN
+  IN_REVIEW
+  ESCALATED
+  RESOLVED
+  CLOSED
+}
+
+enum ActionStatus {
+  PLANNED
+  IN_PROGRESS
+  DONE
+}
+
+enum TerminalStatus {
+  OPEN
+  BUSY
+  CLOSED
+}
+
+enum DocumentStatus {
+  PENDING
+  VALIDATED
+  REJECTED
+}
+
+enum TicketChangeKind {
+  RESCHEDULE
+  CANCEL
+}
+
+enum PrivilegeStatus {
+  ACTIVE
+  RESTRICTED
+  UNDER_REVIEW
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+// D3 - Patient Account DB (11.0) + Authentication DB (1.0)
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  passwordHash   String
+  fullName       String
+  phone          String?
+  nationalId     String?
+  city           String   @default("Alexandria")
+  role           Role     @default(PATIENT)
+  isVerified     Boolean  @default(false)
+  emailVerified  Boolean  @default(false)
+  isSuspended    Boolean  @default(false)
+  failedAttempts Int      @default(0)
+  otpCode        String?
+  otpExpiresAt   DateTime?
+  clinicId       String?
+  createdAt      DateTime @default(now())
+
+  clinic             Clinic?           @relation(fields: [clinicId], references: [id])
+  sessions           Session[]
+  tickets            QueueTicket[]     @relation("PatientTickets")
+  createdTickets     QueueTicket[]     @relation("TicketCreator")
+  payments           Payment[]         @relation("PaymentRecorder")
+  feedback           Feedback[]
+  complaints         Complaint[]       @relation("Complainant")
+  assignedComplaints Complaint[]       @relation("ComplaintAssignee")
+  actions            QualityAction[]
+  consultations      Consultation[]
+  documents          Document[]
+  notifications      Notification[]
+  resets             PasswordReset[]
+  shifts             RosterShift[]
+  competencies       Competency[]
+  audits             SafetyAudit[]
+  terminalMoves      TerminalTransfer[] @relation("TransferActor")
+
+  @@index([role])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// FR5.2 password recovery
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// FR1.3 identity document upload (11.4 Upload and Pre-validate Identity Document)
+model Document {
+  id         String         @id @default(cuid())
+  userId     String
+  kind       String         @default("NATIONAL_ID")
+  filename   String
+  mimeType   String
+  sizeBytes  Int
+  dataUrl    String         @db.Text
+  status     DocumentStatus @default(PENDING)
+  reviewNote String?
+  uploadedAt DateTime       @default(now())
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// FR16.4 notify the patient when a complaint status changes
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  kind      String    @default("COMPLAINT")
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// D2 - Clinic Slot Store (3.0): capacity, opening hours, slot length
+model Clinic {
+  id            String @id @default(cuid())
+  code          String @unique
+  name          String
+  department    String
+  floor         String
+  dailyCapacity Int    @default(30)
+  opensAt       String @default("09:00")
+  closesAt      String @default("17:00")
+  fee           Int    @default(150)
+
+  staff     User[]
+  tickets   QueueTicket[]
+  feedback  Feedback[]
+  complaints Complaint[]
+  actions   QualityAction[]
+  terminals Terminal[]
+  shifts    RosterShift[]
+  audits    SafetyAudit[]
+}
+
+// Process 14.0 Manage Multi-clinic Terminal Coordination (FR4.1-FR4.4)
+model Terminal {
+  id        String         @id @default(cuid())
+  code      String         @unique
+  name      String
+  clinicId  String
+  status    TerminalStatus @default(OPEN)
+  capacity  Int            @default(6)
+  updatedAt DateTime       @default(now())
+
+  clinic     Clinic             @relation(fields: [clinicId], references: [id])
+  transfersIn  TerminalTransfer[] @relation("ToTerminal")
+  transfersOut TerminalTransfer[] @relation("FromTerminal")
+}
+
+// FR4.2 re-route a walk-in to an adjacent clinic terminal, FR4.4 transfer metrics
+model TerminalTransfer {
+  id             String   @id @default(cuid())
+  ticketId       String
+  fromTerminalId String?
+  toTerminalId   String
+  reason         String
+  movedById      String
+  createdAt      DateTime @default(now())
+
+  fromTerminal Terminal? @relation("FromTerminal", fields: [fromTerminalId], references: [id])
+  toTerminal   Terminal  @relation("ToTerminal", fields: [toTerminalId], references: [id])
+  movedBy      User      @relation("TransferActor", fields: [movedById], references: [id])
+
+  @@index([ticketId])
+}
+
+// D3 - Queue Ticket Store (3.0, 4.0, 6.0, 7.0)
+model QueueTicket {
+  id            String       @id @default(cuid())
+  ticketNo      String       @unique
+  patientId     String
+  clinicId      String
+  terminalId    String?
+  type          TicketType   @default(BOOKED)
+  status        TicketStatus @default(WAITING)
+  queueDate     String
+  position      Int
+  appointmentAt String?
+  checkedIn     Boolean      @default(false)
+  notes         String?
+  createdById   String?
+  createdAt     DateTime     @default(now())
+  calledAt      DateTime?
+  completedAt   DateTime?
+
+  patient      User          @relation("PatientTickets", fields: [patientId], references: [id])
+  clinic       Clinic        @relation(fields: [clinicId], references: [id])
+  createdBy    User?         @relation("TicketCreator", fields: [createdById], references: [id])
+  payment      Payment?
+  consultation Consultation?
+  changes      TicketChange[]
+
+  @@index([clinicId, queueDate])
+  @@index([patientId])
+}
+
+// FR14 ticket changes: reschedule and cancel, with the reason and who did it
+model TicketChange {
+  id         String           @id @default(cuid())
+  ticketId   String
+  kind       TicketChangeKind
+  fromDate   String?
+  fromSlot   String?
+  toDate     String?
+  toSlot     String?
+  byId       String?
+  createdAt  DateTime         @default(now())
+
+  ticket QueueTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId])
+}
+
+// D2 / D4 - Payment Transaction DB + Cash Collection Ledger (5.0)
+model Payment {
+  id           String        @id @default(cuid())
+  reference    String        @unique
+  ticketId     String        @unique
+  amount       Int
+  method       PaymentMethod
+  status       PaymentStatus @default(PENDING)
+  cardLast4    String?
+  gateway      String?
+  recordedById String?
+  paidAt       DateTime?
+  createdAt    DateTime      @default(now())
+
+  ticket     QueueTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  recordedBy User?       @relation("PaymentRecorder", fields: [recordedById], references: [id])
+}
+
+// D2 - Patient Feedback DB (8.0): five PCC dimensions + staff ratings (FR15.1)
+model Feedback {
+  id             String   @id @default(cuid())
+  patientId      String
+  clinicId       String
+  ticketId       String?
+  doctorId       String?
+  respect        Int
+  communication  Int
+  involvement    Int
+  responsiveness Int
+  accessibility  Int
+  doctorRating   Int?
+  nurseRating    Int?
+  overall        Int
+  comment        String?
+  createdAt      DateTime @default(now())
+
+  patient User   @relation(fields: [patientId], references: [id])
+  clinic  Clinic @relation(fields: [clinicId], references: [id])
+
+  @@index([clinicId])
+  @@index([createdAt])
+}
+
+// D2 - Patient Complaint DB (9.0): 48-hour SLA
+model Complaint {
+  id             String          @id @default(cuid())
+  reference      String          @unique
+  patientId      String
+  clinicId       String
+  category       String
+  subject        String
+  description    String
+  status         ComplaintStatus @default(OPEN)
+  priority       String          @default("NORMAL")
+  slaDueAt       DateTime
+  escalatedAt    DateTime?
+  assignedToId   String?
+  resolutionNote String?
+  resolvedAt     DateTime?
+  createdAt      DateTime        @default(now())
+
+  patient    User    @relation("Complainant", fields: [patientId], references: [id])
+  clinic     Clinic  @relation(fields: [clinicId], references: [id])
+  assignedTo User?   @relation("ComplaintAssignee", fields: [assignedToId], references: [id])
+  actions    QualityAction[]
+
+  @@index([status])
+  @@index([clinicId])
+  @@index([createdAt])
+}
+
+// D4 - Quality Improvement DB (10.0)
+model QualityAction {
+  id            String       @id @default(cuid())
+  reference     String       @unique
+  complaintId   String?
+  clinicId      String
+  title         String
+  description   String
+  ownerId       String
+  status        ActionStatus @default(PLANNED)
+  baselineValue Int?
+  postValue     Int?
+  progressNotes String?
+  dueDate       String?
+  createdAt     DateTime     @default(now())
+  completedAt   DateTime?
+
+  complaint Complaint? @relation(fields: [complaintId], references: [id])
+  clinic    Clinic     @relation(fields: [clinicId], references: [id])
+  owner     User       @relation(fields: [ownerId], references: [id])
+
+  @@index([clinicId])
+}
+
+// Process 12.0 - Consultation summaries (US-19 / FR2.1-FR2.4)
+model Consultation {
+  id         String   @id @default(cuid())
+  ticketId   String   @unique
+  doctorId   String
+  summary    String
+  diagnosis  String?
+  followUp   String?
+  views      Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  ticket QueueTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  doctor User        @relation(fields: [doctorId], references: [id])
+}
+
+// FR10 active shift rosters and staff availability
+model RosterShift {
+  id        String   @id @default(cuid())
+  staffId   String
+  clinicId  String
+  date      String
+  startTime String
+  endTime   String
+  role      String   @default("CLINICAL")
+  status    String   @default("SCHEDULED")
+  createdAt DateTime @default(now())
+
+  staff  User   @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  clinic Clinic @relation(fields: [clinicId], references: [id])
+
+  @@index([clinicId, date])
+}
+
+// FR11 clinical competency scores and procedure privileges
+model Competency {
+  id             String          @id @default(cuid())
+  staffId        String
+  year           Int
+  score          Int
+  privilege      PrivilegeStatus @default(ACTIVE)
+  requiredModule String?
+  updatedAt      DateTime        @default(now())
+
+  staff User @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@unique([staffId, year])
+}
+
+// FR12 clinical safety audits with severity and accreditation threshold
+model SafetyAudit {
+  id         String   @id @default(cuid())
+  clinicId   String
+  title      String
+  findings   String
+  severity   Severity @default(LOW)
+  score      Int
+  auditorId  String
+  escalated  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  clinic  Clinic @relation(fields: [clinicId], references: [id])
+  auditor User   @relation(fields: [auditorId], references: [id])
+
+  @@index([clinicId])
+}
