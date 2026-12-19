@@ -699,6 +699,14 @@ export const DICT: Record<string, Entry> = {
   'new notifications': { en: 'new notifications', ar: 'تنبيهات جديدة' },
   'notifications': { en: 'notifications', ar: 'تنبيهات' },
   'tickets still unpaid': { en: 'tickets still unpaid', ar: 'تذكرة لم تُدفع بعد' },
+
+  // ---------- page strings 3 ----------
+  'Booked': { en: 'Booked', ar: 'محجوز' },
+  'Walk-in': { en: 'Walk-in', ar: 'بدون موعد' },
+  'capacity': { en: 'capacity', ar: 'الطاقة' },
+  'in queue': { en: 'in queue', ar: 'في الدور' },
+  'today': { en: 'today', ar: 'اليوم' },
+  '· checked in': { en: '· checked in', ar: 'تم تسجيل الحضور' },
 };
 
 export function getLocale(): Locale {

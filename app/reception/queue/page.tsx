@@ -47,7 +47,7 @@ export default async function QueueBoard({
             <div className="split" style={{ marginBottom: 10 }}>
               <h3 style={{ margin: 0 }}>{clinic.name}</h3>
               <span className="small muted">
-                {active.length} in queue · {rows.length} today · capacity {clinic.dailyCapacity}
+                {active.length} {tr('in queue')} · {rows.length} {tr('today')} · {tr('capacity')} {clinic.dailyCapacity}
               </span>
               {next ? (
                 <form action="/api/tickets/status" method="post" className="right">
@@ -55,7 +55,7 @@ export default async function QueueBoard({
                   <input type="hidden" name="status" value="CALLED" />
                   <input type="hidden" name="back" value="/reception/queue" />
                   <button className="btn small" type="submit">
-                    Call {next.ticketNo}
+                    {tr('Call')} {next.ticketNo}
                   </button>
                 </form>
               ) : null}
@@ -87,14 +87,14 @@ export default async function QueueBoard({
                         <td>
                           {t.patient.fullName}
                           <div className="small muted">
-                            {t.patient.phone} {t.checkedIn ? '· checked in' : ''}
+                            {t.patient.phone} {t.checkedIn ? ' · ' + tr('checked in') : ''}
                           </div>
                         </td>
                         <td>{t.appointmentAt ?? '—'}</td>
                         <td>
                           <Badge
                             value={t.type === 'WALKIN' ? 'PENDING' : 'BOOKED'}
-                            text={t.type === 'WALKIN' ? 'Walk-in' : 'Booked'}
+                            text={t.type === 'WALKIN' ? tr('Walk-in') : tr('Booked')}
                           />
                         </td>
                         <td>
