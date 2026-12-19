@@ -75,7 +75,7 @@ export default async function TerminalsPage({
             .map((t) => t.name)
             .join(', ')}{' '}
           {terminals.filter((t) => t.status === 'CLOSED').length > 1 ? 'are' : 'is'} closed. Re-route walk-ins to an
-          open desk (FR4.3).
+          open desk.
         </div>
       ) : null}
 

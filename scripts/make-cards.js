@@ -10,7 +10,6 @@ h1{font-size:62px;margin:18px 0 10px;line-height:1.15}
 p{font-size:22px;color:#a9c0d6;margin:0;line-height:1.6}
 .tag{margin-top:34px;font-size:18px;color:#8fb3cf}
 </style></head><body>
-<div class="eyebrow"><i></i>${eyebrow}</div>
 <h1>${title}</h1>
 <p>${sub}</p>
 <div class="tag">CSE251 · هندسة البرمجيات · جامعة العلمين الدولية</div>

@@ -60,7 +60,7 @@ export default async function ManageComplaints({
       {escalatedNow > 0 ? (
         <div className="alert warn">
           {escalatedNow} complaint{escalatedNow > 1 ? 's' : ''} crossed the 48-hour deadline and{' '}
-          {escalatedNow > 1 ? 'were' : 'was'} escalated automatically (FR16.5).
+          {escalatedNow > 1 ? 'were' : 'was'} escalated automatically.
         </div>
       ) : null}
 

@@ -47,7 +47,7 @@ export default async function ShiftReport({
             <Link href="/reception">{tr('Front desk')}</Link> / {tr('Shift report')}
           </div>
           <h1>{tr('End-of-shift report')}</h1>
-          <p>FR3.3 operational efficiency · {date}</p>
+          <p>{tr('operational efficiency')} · {date}</p>
         </div>
         <div className="split">
           <a className="btn secondary small" href="/api/export?report=shift&format=csv">

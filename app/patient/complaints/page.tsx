@@ -95,7 +95,7 @@ export default async function ComplaintsPage({
         <h3>{tr('File a new complaint')}</h3>
         <p className="hint">
           You get a reference number immediately and the department manager is notified. If the complaint is still open
-          after 48 hours it is escalated automatically (FR16.5).
+          after 48 hours it is escalated automatically.
         </p>
 
         <div className="row">

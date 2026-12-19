@@ -159,7 +159,7 @@ export default async function ManagerDashboard({
       {escalatedNow > 0 ? (
         <div className="alert warn">
           {escalatedNow} complaint{escalatedNow > 1 ? 's' : ''} passed the 48-hour deadline and{' '}
-          {escalatedNow > 1 ? 'were' : 'was'} escalated to the department manager automatically (FR16.5).
+          {escalatedNow > 1 ? 'were' : 'was'} escalated to the department manager automatically.
         </div>
       ) : null}
 
@@ -176,8 +176,7 @@ export default async function ManagerDashboard({
             <span className="right pill-tag">{feedback.length} {tr('manager.responses')}</span>
           </div>
           <p className="small muted" style={{ margin: '0 0 18px' }}>
-            FR15.2 dimensions, averaged over the reporting period. The weakest one is where improvement work should
-            start.
+            {tr('manager.dimensionNote')}
           </p>
           <PccCompass items={dimensionAvg} big />
           {weakest && weakest.value > 0 ? (

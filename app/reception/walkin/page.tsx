@@ -61,7 +61,7 @@ export default async function WalkInPage({
       <form className="card" action="/reception/walkin" method="get">
         <h3>{tr('1. Find the patient (4.1, 4.2)')}</h3>
         <p className="hint">
-          Scan the insurance barcode or national ID into the box (FR3.1), or type a patient ID, phone number, national
+          Scan the insurance barcode or national ID into the box, or type a patient ID, phone number, national
           ID or full name.
         </p>
         <div className="split">
@@ -153,7 +153,7 @@ export default async function WalkInPage({
         <h3>{q ? '3. Or register a new walk-in patient' : 'Or register a new walk-in patient'}</h3>
         <p className="hint">
           The profile is created in the Patient Profile database and the ticket is queued in the same chronological order
-          as online bookings (FR13.2).
+          as online bookings.
         </p>
         <div className="row">
           <div className="field">

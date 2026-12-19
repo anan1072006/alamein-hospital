@@ -43,7 +43,7 @@ export default async function RosterPage({
             <Link href="/manager">{tr('Department')}</Link> / {tr('Rosters')}
           </div>
           <h1>{tr('Shift rosters and staff availability')}</h1>
-          <p>FR10.1–FR10.4 · {date}</p>
+          <p>{date}</p>
         </div>
         <form action="/manager/roster" method="get" className="split">
           <input className="input" type="date" name="date" defaultValue={date} />

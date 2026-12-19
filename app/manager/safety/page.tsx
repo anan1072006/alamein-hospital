@@ -32,7 +32,7 @@ export default async function SafetyPage({
             <Link href="/manager">{tr('Department')}</Link> / {tr('Safety audits')}
           </div>
           <h1>{tr('Clinical safety audits')}</h1>
-          <p>FR12.1–FR12.4 · findings, severity and accreditation threshold ({ACCREDITATION_THRESHOLD})</p>
+          <p>{tr('Findings, severity and accreditation threshold')} ({ACCREDITATION_THRESHOLD})</p>
         </div>
       </div>
 
@@ -41,7 +41,7 @@ export default async function SafetyPage({
       {below.length > 0 ? (
         <div className="alert err">
           <b>{below.length} audit{below.length > 1 ? 's are' : ' is'} below the accreditation threshold</b> and
-          {below.length > 1 ? ' have' : ' has'} been escalated to the department manager automatically (FR12.4).
+          {below.length > 1 ? ' have' : ' has'} been escalated to the department manager automatically.
         </div>
       ) : null}
 
