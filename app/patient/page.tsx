@@ -104,7 +104,10 @@ export default async function PatientDashboard({
   const doctorsIn = (clinicId: string) =>
     doctorCounts.find((d) => d.clinicId === clinicId)?._count._all ?? 0;
 
-  const heroTicket = active ?? todayTickets[0] ?? null;
+  // The hero is for a visit that is still ahead: an open ticket, or one booked for today that
+  // has not been completed or cancelled. A finished visit belongs in the history table, not here.
+  const heroTicket =
+    active ?? todayTickets.find((t) => t.status !== 'COMPLETED' && t.status !== 'CANCELLED') ?? null;
   const ahead = heroTicket ? Math.max(0, heroTicket.position - 1) : 0;
 
   return (
