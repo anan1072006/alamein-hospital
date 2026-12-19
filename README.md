@@ -169,3 +169,10 @@ TRACEABILITY.md             every use case and FR id mapped to a page
 - Authorisation is enforced on the server: a patient who types `/admin` is redirected to their own
   portal, and every API route checks the role before it writes.
 - Passwords are bcrypt hashes, sessions are random 256-bit tokens stored in the `Session` table.
+
+
+## Deploying
+
+The five-minute version is in [DEPLOY.md](DEPLOY.md): create a free Postgres, set `DATABASE_URL`, `AUTH_SECRET` and `SEED_SECRET` on Vercel, deploy, then open `/api/seed?secret=YOUR_SEED_SECRET` once to load the demo data.
+
+The seed route is guarded: it answers 401 when the secret is wrong or missing, 503 when `SEED_SECRET` is not set on the server, and 409 when the database already holds data, so it can never wipe a live deployment.

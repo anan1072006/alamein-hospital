@@ -33,7 +33,7 @@ function slide(title, subtitle, body, opts = {}) {
     font-family:'Noto Sans Arabic','DejaVu Sans',system-ui,sans-serif;height:800px;box-sizing:border-box;padding:48px 56px}
   .eyebrow{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#5fb3a8}
   .eyebrow i{display:block;width:34px;height:2px;background:#5fb3a8}
-  h1{font-size:30px;margin:10px 0 4px}
+  h1{font-size:${opts.headingFont || 30}px;margin:10px 0 4px;line-height:1.35;word-break:break-word}
   p.sub{margin:0 0 22px;color:${dark ? '#9fb3c8' : '#5a6b80'};font-size:16px}
   pre{direction:ltr;text-align:left;background:${dark ? '#071a30' : '#fff'};border:1px solid ${dark ? '#17395c' : '#dfe3e8'};
     border-radius:14px;padding:20px 22px;font-family:'DejaVu Sans Mono',monospace;font-size:${opts.font || 15}px;line-height:1.55;
@@ -65,8 +65,9 @@ ${opts.tag ? `<div class="tag">${opts.tag}</div>` : ''}
       order by t."createdAt" desc limit 1`))[0] || (await q(`select t.id from "QueueTicket" t join "Payment" p on p."ticketId"=t.id order by t."createdAt" desc limit 1`))[0] || anyTicket;
   const doctorTicket = (await q(`select t.id from "QueueTicket" t join "Consultation" c on c."ticketId"=t.id
       where c."doctorId"=(select id from "User" where email='doctor.card@clinic.test') order by t."createdAt" desc limit 1`))[0] || anyTicket;
+  const today = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
   const waiting = (await q(`select t."ticketNo", t.status, t."calledAt", c.name as clinic from "QueueTicket" t
-      join "Clinic" c on c.id=t."clinicId" where t.status='WAITING' order by t."createdAt" limit 1`))[0];
+      join "Clinic" c on c.id=t."clinicId" where t.status='WAITING' and t."queueDate"=$1 order by t."createdAt" limit 1`, [today]))[0];
 
   // ---------- code slides ----------
   const schema = fs.readFileSync('prisma/schema.prisma', 'utf8');
@@ -93,14 +94,14 @@ ${opts.tag ? `<div class="tag">${opts.tag}</div>` : ''}
 
   // ---------- db before / after slides ----------
   const before = (await q(`select "ticketNo", status, "calledAt" from "QueueTicket"
-      where status='WAITING' order by "createdAt" limit 3`));
+      where status='WAITING' and "queueDate"=$1 order by "createdAt" limit 3`, [today]));
   fs.writeFileSync(path.join(slides, 'db-before.html'), slide(
     LOCALE === 'ar' ? 'قاعدة البيانات — قبل' : 'Database - before',
     LOCALE === 'ar' ? 'تذاكر في الانتظار، ولم يُسجَّل لها وقت نداء' : 'Waiting tickets, no call time recorded',
     `<table><tr><th>ticketNo</th><th>status</th><th>calledAt</th></tr>${before
       .map((r) => `<tr><td>${r.ticketNo}</td><td>${r.status}</td><td>${r.calledAt ?? 'null'}</td></tr>`)
       .join('')}</table>`,
-    { heading: 'SELECT status, "calledAt" FROM "QueueTicket" WHERE status = WAITING' }
+    { heading: 'SELECT status, "calledAt" FROM "QueueTicket" WHERE status = \'WAITING\'', headingFont: 19 }
   ));
 
   // ---------- page segments ----------
@@ -185,9 +186,14 @@ ${opts.tag ? `<div class="tag">${opts.tag}</div>` : ''}
     if (s) await page.goto(BASE + url, { waitUntil: 'networkidle2' });
     await page.screenshot({ path: `${OUT}/${LOCALE}-${name}-a.png` });
     if (action === 'call') {
-      const btn = await page.$('form[action="/api/tickets/status"] button[type=submit]');
-      if (btn) {
-        await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2' }).catch(() => {}), btn.click()]);
+      const btn = await page.evaluateHandle((no) => {
+        const rows = [...document.querySelectorAll('tr')];
+        const row = rows.find((r) => r.innerText.includes(no));
+        return row ? row.querySelector('form[action="/api/tickets/status"] button[type=submit]') : null;
+      }, waiting.ticketNo);
+      const handle = btn.asElement();
+      if (handle) {
+        await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2' }).catch(() => {}), handle.click()]);
         await page.screenshot({ path: `${OUT}/${LOCALE}-${name}-b.png` });
       }
     }
@@ -204,7 +210,7 @@ ${opts.tag ? `<div class="tag">${opts.tag}</div>` : ''}
     `<table><tr><th>ticketNo</th><th>status</th><th>calledAt</th></tr>${after
       .map((r) => `<tr><td>${r.ticketNo}</td><td>${r.status}</td><td>${r.calledAt}</td></tr>`)
       .join('')}</table>`,
-    { heading: 'SELECT status, "calledAt" FROM "QueueTicket" WHERE "ticketNo" = ' + waiting.ticketNo }
+    { heading: 'SELECT status, "calledAt" FROM "QueueTicket" WHERE "ticketNo" = \'' + waiting.ticketNo + '\'', headingFont: 19 }
   ));
 
   const slidePage = await browser.newPage();
