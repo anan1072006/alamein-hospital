@@ -24,8 +24,16 @@ that database.
 
 ## Team
 
-Fox Team, CSE251 Software Engineering, Alamein International University. One branch per member:
-`anan`, `mariam`, `menna`, `mohamed`, `noor`, `youssef`.
+Fox Team, CSE251 Software Engineering, Alamein International University. One branch per member.
+
+| Member | Branch |
+| --- | --- |
+| Anan Mohamed | `anan` |
+| Mariam Ehab | `mariam` |
+| Menna Abdallah | `menna` |
+| Mohamed Khalid | `mohamed` |
+| Noor-Eldin Medhat | `noor` |
+| Youssef Mohamed Ali | `youssef` |
 
 ---
 
