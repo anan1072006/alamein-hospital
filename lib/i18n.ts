@@ -843,6 +843,11 @@ export const DICT: Record<string, Entry> = {
   'places left': { en: 'places left', ar: 'مكاناً متبقياً' },
   'records': { en: 'records', ar: 'سجلات' },
   'verified': { en: 'verified', ar: 'موثّق' },
+
+  // ---------- small words ----------
+  'Mark': { en: 'Mark', ar: 'تعليم' },
+  'as read': { en: 'as read', ar: 'كمقروء' },
+  'ratings': { en: 'ratings', ar: 'تقييم' },
 };
 
 export function getLocale(): Locale {

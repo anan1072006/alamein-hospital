@@ -73,7 +73,7 @@ export default async function MyConsultations({
       </form>
 
       <div className="card">
-        <h3>{rows.length} consultation{rows.length === 1 ? '' : 's'}</h3>
+        <h3>{rows.length} {tr('consultations')}</h3>
         {rows.length === 0 ? (
           <Empty>{tr('No consultation summaries match that search.')}</Empty>
         ) : (

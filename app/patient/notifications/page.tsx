@@ -29,7 +29,7 @@ export default async function NotificationsPage({
         {unread > 0 ? (
           <form action="/api/notifications/read" method="post">
             <button className="btn secondary small" type="submit">
-              Mark {unread} as read
+              {tr('Mark')} {unread} {tr('as read')}
             </button>
           </form>
         ) : null}

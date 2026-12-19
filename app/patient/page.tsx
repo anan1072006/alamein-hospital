@@ -71,7 +71,7 @@ export default async function PatientDashboard({
         <div className="split">
           {notifications > 0 ? (
             <Link className="btn secondary" href="/patient/notifications">
-              {notifications} new notification{notifications === 1 ? '' : 's'}
+              {notifications} {tr('new notifications')}
             </Link>
           ) : null}
           <Link className="btn" href="/patient/book">
@@ -93,7 +93,7 @@ export default async function PatientDashboard({
               </h3>
             </div>
             <span className="right pill-tag">
-              {feedback.length} rating{feedback.length === 1 ? '' : 's'}
+              {feedback.length} {tr('ratings')}
             </span>
           </div>
           <p className="small muted" style={{ margin: '0 0 16px' }}>
@@ -154,7 +154,7 @@ export default async function PatientDashboard({
           )}
           {awaitingPayment.length > 0 ? (
             <div className="alert warn" style={{ margin: '14px 0 0' }}>
-              {awaitingPayment.length} ticket{awaitingPayment.length > 1 ? 's' : ''} still unpaid.
+              {awaitingPayment.length} {tr('tickets still unpaid')}
             </div>
           ) : null}
         </div>
@@ -164,8 +164,7 @@ export default async function PatientDashboard({
       <div className="card" style={{ marginBottom: 18 }}>
         <Eyebrow>{tr('patient.loop')}</Eyebrow>
         <p className="small muted" style={{ margin: '-4px 0 16px' }}>
-          Every visit you rate and every complaint you file goes to the department, and the department answers with an
-          action. This is your side of that loop.
+          {tr('patient.loopNote')}
         </p>
         <CareLoop
           steps={[
