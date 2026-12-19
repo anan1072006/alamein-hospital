@@ -10,6 +10,8 @@ that database.
 - **Backend** — Next.js route handlers (one per DFD process step)
 - **Database** — PostgreSQL through Prisma (19 tables)
 - **Hosting** — Vercel + a free Postgres (Neon or Supabase)
+- **Language** — English and Arabic, right-to-left, one translation table
+- **Theme** — light and dark, switched from the header and remembered
 
 ---
 
@@ -71,24 +73,50 @@ Run that before and after booking a ticket on the website, and the new row appea
 
 ## Deploy it (about 5 minutes)
 
+The step-by-step version is in [DEPLOY.md](DEPLOY.md). The short form:
+
 1. **Create the database.** At [neon.tech](https://neon.tech) (or Supabase) create a free project and
-   copy the connection string. It looks like
-   `postgresql://user:password@ep-xxx.eu-central-1.aws.neon.tech/neondb?sslmode=require`.
-2. **Push this folder to GitHub** (see the next section), then at [vercel.com](https://vercel.com)
-   choose *Add New → Project* and import the repository.
-3. **Add the environment variable** in Vercel: `DATABASE_URL` = the string from step 1. Nothing else is
-   needed. Vercel builds with `prisma generate && next build` automatically (`postinstall`).
-4. **Create the tables and demo data once**, from your own machine, pointing at the same database:
+   copy the connection string: `postgresql://user:password@ep-xxx.neon.tech/neondb?sslmode=require`.
+2. **Import the repository** at [vercel.com](https://vercel.com) (Add New → Project).
+3. **Set three environment variables**: `DATABASE_URL` (the string from step 1), `AUTH_SECRET` (any long
+   random string) and `SEED_SECRET` (a word you choose, only needed to seed).
+4. **Create the tables once**, from your own machine, against the same database:
 
    ```bash
    DATABASE_URL="postgresql://...neon.tech/neondb?sslmode=require" npx prisma db push
-   DATABASE_URL="postgresql://...neon.tech/neondb?sslmode=require" npm run db:seed
    ```
 
-5. Open the Vercel URL. Done. `prisma db push` is only needed when the schema changes.
+5. **Load the demo data** either locally with `npm run db:seed`, or in the browser through the guarded
+   route:
+
+   ```
+   https://your-app.vercel.app/api/seed?secret=YOUR_SEED_SECRET
+   ```
+
+   The route answers 401 for a wrong or missing secret, 503 when `SEED_SECRET` is not set on the server,
+   and 409 when the database already has data, so it can never wipe a live deployment.
 
 > If you deploy to a serverless host, the Neon connection string must include `?sslmode=require`.
 > Supabase users should use the **connection pooling** string (port 6543) as `DATABASE_URL`.
+
+---
+
+## Languages and theme
+
+Every page ships in English and Arabic. The switch in the header flips the document to `dir="rtl"` and
+remembers the choice in a cookie, and all the Arabic lives in one place, `lib/i18n.ts`, keyed either by a
+translation key or by the English sentence itself. There are no Arabic strings scattered through the
+pages. Dark and light mode work the same way through `lib/theme.ts` and the `data-theme` attribute.
+
+The clickable prototype carries both switches as well, and its Arabic is generated from that same table,
+so there is still only one place to edit a translation.
+
+## Demo videos
+
+| File | What it is | Length |
+| --- | --- | --- |
+| `alamein-hospital-demo-ar.mp4` | Arabic narration over the Arabic interface, every page, the queue write and the database changing | 7:17 |
+| `alamein-hospital-demo-silent.mp4` | English interface with Arabic captions, same walkthrough, no audio | 4:29 |
 
 ---
 
@@ -170,9 +198,3 @@ TRACEABILITY.md             every use case and FR id mapped to a page
   portal, and every API route checks the role before it writes.
 - Passwords are bcrypt hashes, sessions are random 256-bit tokens stored in the `Session` table.
 
-
-## Deploying
-
-The five-minute version is in [DEPLOY.md](DEPLOY.md): create a free Postgres, set `DATABASE_URL`, `AUTH_SECRET` and `SEED_SECRET` on Vercel, deploy, then open `/api/seed?secret=YOUR_SEED_SECRET` once to load the demo data.
-
-The seed route is guarded: it answers 401 when the secret is wrong or missing, 503 when `SEED_SECRET` is not set on the server, and 409 when the database already holds data, so it can never wipe a live deployment.

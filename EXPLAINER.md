@@ -13,6 +13,19 @@ That sentence alone covers the frontend, backend and database marks.
 
 ---
 
+## Before you record: two switches worth one sentence each
+
+The header has a language switch (English / العربية) and a theme switch (light / dark). Say one line about
+them early, because they are the two things a marker notices without being told:
+
+> "The whole interface is in English and Arabic. The switch flips the page right-to-left and every label
+> comes from a single translation table in `lib/i18n.ts`, so there is one place to edit, not a hundred
+> hard-coded strings. The theme switch does the same for light and dark, and both choices are remembered."
+
+Both switches also exist in the clickable prototype, and its Arabic is generated from the same table.
+
+---
+
 ## 0. Opening (30 seconds)
 
 > "This is our Patient-Centered Care Quality Improvement platform. It has five user types: patient,

@@ -10,6 +10,17 @@ written down. There are no open "missing" items.
 
 ---
 
+## Not in PM1, but part of the deliverable
+
+- **Guarded seed route** — `/api/seed`, GET or POST with `?secret=` or the `x-seed-secret` header. It runs
+  the same seed as `npm run db:seed` (both call `lib/seed.js`), refuses on a wrong secret (401) and on a
+  database that already holds data (409), so a deployed copy can be seeded once from a browser.
+- **Arabic and English** — every page, one translation table in `lib/i18n.ts`, right-to-left when Arabic is
+  chosen. This changes no FR behaviour; it changes the labels only.
+- **Light and dark theme** — `lib/theme.ts`, a cookie and the `data-theme` attribute. Also presentation only.
+
+---
+
 ## 1. Use cases (PM1 §3.2.1)
 
 | Use case | FR group | Screen | Status |
