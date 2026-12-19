@@ -29,7 +29,7 @@ export default function AuthShell({
           </span>
           <span>
             <b>{tr('app.name')}</b>
-            <span>{locale === 'ar' ? 'مركز رعاية المرضى' : 'PATIENT CARE CENTER'}</span>
+            <span>{locale === 'ar' ? 'مركز رعاية المرضى' : 'PATIENT CARE CENTER · مستشفى العلمين'}</span>
           </span>
         </div>
 
