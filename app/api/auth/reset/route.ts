@@ -2,6 +2,7 @@
 // Writes: User.passwordHash, PasswordReset.usedAt, and clears existing sessions.
 import { db } from '@/lib/db';
 import { fail, redirectTo, str } from '@/lib/api';
+import { getLocale, translateVars } from '@/lib/i18n';
 import { hashPassword } from '@/lib/auth';
 
 export async function POST(req: Request) {
@@ -24,5 +25,5 @@ export async function POST(req: Request) {
   // Any existing session is invalidated when the password changes.
   await db.session.deleteMany({ where: { userId: reset.userId } });
 
-  return redirectTo(req, '/', { ok: 'Password updated. Sign in with your new password.' });
+  return redirectTo(req, '/', { ok: translateVars(getLocale(), 'msg.passwordUpdated', {}) });
 }

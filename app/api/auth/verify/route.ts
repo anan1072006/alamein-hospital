@@ -3,6 +3,7 @@
 import { db } from '@/lib/db';
 import { createSession, homeFor } from '@/lib/auth';
 import { fail, redirectTo, str } from '@/lib/api';
+import { getLocale, translateVars } from '@/lib/i18n';
 
 export async function POST(req: Request) {
   const f = await req.formData();
@@ -23,5 +24,5 @@ export async function POST(req: Request) {
   });
 
   await createSession(user.id);
-  return redirectTo(req, homeFor(user.role), { ok: 'Mobile number verified. Welcome to Alamein Hospital.' });
+  return redirectTo(req, homeFor(user.role), { ok: translateVars(getLocale(), 'msg.verified', {}) });
 }

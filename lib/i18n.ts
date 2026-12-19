@@ -277,6 +277,20 @@ export const DICT: Record<string, Entry> = {
   'auth.verifyTitle': { en: 'Verify your mobile number.', ar: 'أكّد رقم هاتفك.' },
   'auth.verifyLede': { en: 'We send a 6-digit code to your phone. It expires after 10 minutes.', ar: 'نرسل رمزاً من 6 أرقام إلى هاتفك، وينتهي بعد 10 دقائق.' },
 
+  // ---------- messages built in API routes, so they follow the chosen language ----------
+  'msg.signedIn': { en: 'Signed in as {name}.', ar: 'تم تسجيل الدخول باسم {name}.' },
+  'msg.signedOut': { en: 'Signed out.', ar: 'تم تسجيل الخروج.' },
+  'msg.notVerified': { en: 'Confirm your mobile number first.', ar: 'أكّد رقم هاتفك أولاً.' },
+  'msg.accountCreated': { en: 'Account created. Enter the code to activate it.', ar: 'تم إنشاء الحساب. أدخل الرمز لتنشيطه.' },
+  'msg.codeSent': { en: 'A new code has been generated.', ar: 'تم إنشاء رمز جديد.' },
+  'msg.passwordUpdated': { en: 'Password updated. Sign in with your new password.', ar: 'تم تحديث كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.' },
+  'msg.verified': { en: 'Mobile number verified. Welcome to Alamein Hospital.', ar: 'تم تأكيد رقم الهاتف. أهلاً بك في مستشفى العلمين.' },
+  'msg.resetSent': { en: 'If that address has an account, a reset link has been sent.', ar: 'إذا كان لهذا البريد حساب، فقد أُرسل رابط إعادة التعيين.' },
+  'msg.badCredentials': { en: 'Email or password is incorrect.', ar: 'البريد الإلكتروني أو كلمة المرور غير صحيحة.' },
+  'msg.badCredentialsAttempt': { en: 'Email or password is incorrect (attempt {n} of {max}).', ar: 'البريد الإلكتروني أو كلمة المرور غير صحيحة (المحاولة {n} من {max}).' },
+  'msg.suspended': { en: 'This account is suspended. Contact the administrator.', ar: 'هذا الحساب موقوف. تواصل مع المسؤول.' },
+  'msg.suspendedAfter': { en: 'Account suspended after 10 failed attempts. Contact the administrator.', ar: 'تم إيقاف الحساب بعد 10 محاولات فاشلة. تواصل مع المسؤول.' },
+
   // ---------- plain language subtitles (no requirement ids on screen) ----------
   'Collect desk payments and keep the cash ledger straight.': { en: 'Collect desk payments and keep the cash ledger straight.', ar: 'حصّل مدفوعات المكتب وحافظ على دقة سجل النقدية.' },
   'Watch clinic capacity and move walk-ins to a freer clinic.': { en: 'Watch clinic capacity and move walk-ins to a freer clinic.', ar: 'راقب طاقة العيادات وانقل الزيارات بدون موعد إلى عيادة أقل ازدحاماً.' },
@@ -970,6 +984,14 @@ export const DICT: Record<string, Entry> = {
   'Findings, severity and accreditation threshold': { en: 'Findings, severity and accreditation threshold', ar: 'الملاحظات ودرجة الخطورة وحد الاعتماد' },
   'operational efficiency': { en: 'operational efficiency', ar: 'كفاءة التشغيل' },
 };
+
+/** Translate a key that carries {placeholders}, for messages built at request time. */
+export function translateVars(locale: Locale, key: string, vars: Record<string, string>): string {
+  const entry = DICT[key];
+  let out = entry ? (entry[locale] ?? entry.en) : key;
+  for (const [k, v] of Object.entries(vars)) out = out.split('{' + k + '}').join(v);
+  return locale === 'ar' ? isolate(out) : out;
+}
 
 export function getLocale(): Locale {
   const value = cookies().get(LOCALE_COOKIE)?.value;

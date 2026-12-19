@@ -3,6 +3,7 @@
 // Writes: PasswordReset row.
 import { db } from '@/lib/db';
 import { fail, redirectTo, str } from '@/lib/api';
+import { getLocale, translateVars } from '@/lib/i18n';
 import { randomBytes } from 'crypto';
 
 export async function POST(req: Request) {
@@ -12,7 +13,7 @@ export async function POST(req: Request) {
   const user = await db.user.findUnique({ where: { email } });
   if (!user) {
     // Do not reveal whether an account exists.
-    return redirectTo(req, '/forgot', { ok: 'If that address has an account, a reset link has been sent.' });
+    return redirectTo(req, '/forgot', { ok: translateVars(getLocale(), 'msg.resetSent', {}) });
   }
 
   const token = randomBytes(24).toString('hex');

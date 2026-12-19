@@ -13,6 +13,20 @@ that database.
 - **Language** — English and Arabic, right-to-left, one translation table
 - **Theme** — light and dark, switched from the header and remembered
 
+## Links
+
+| What | Where |
+| --- | --- |
+| Working website | https://alamein-hospital.vercel.app |
+| Clickable UI prototype (30 screens) | https://alamein-hospital.vercel.app/prototype/index.html |
+| Demo video, Arabic narration | https://alamein-hospital.vercel.app/demo/alamein-hospital-demo-ar.mp4 |
+| Source code | https://github.com/anan1072006/alamein-hospital |
+
+## Team
+
+Fox Team, CSE251 Software Engineering, Alamein International University. One branch per member:
+`anan`, `mariam`, `menna`, `mohamed`, `noor`, `youssef`.
+
 ---
 
 ## Demo accounts
@@ -115,14 +129,14 @@ so there is still only one place to edit a translation.
 
 | File | What it is | Length |
 | --- | --- | --- |
-| `alamein-hospital-demo-ar.mp4` | Arabic narration over the Arabic interface, every page, the queue write and the database changing | 7:17 |
-| `alamein-hospital-demo-silent.mp4` | English interface with Arabic captions, same walkthrough, no audio | 4:29 |
+| `public/demo/alamein-hospital-demo-ar.mp4` | Arabic narration over the Arabic interface, every page, the queue write and the database changing. Plays at https://alamein-hospital.vercel.app/demo/alamein-hospital-demo-ar.mp4 | 7:17 |
+| `public/demo/alamein-hospital-demo-silent.mp4` | English interface with Arabic captions, same walkthrough, no audio. Plays at https://alamein-hospital.vercel.app/demo/alamein-hospital-demo-silent.mp4 | 4:39 |
 
 ---
 
 ## GitHub repository
 
-The bonus asks for a public repository with one branch per team member and commits on each.
+The repository is public and carries one branch per team member, `anan`, `mariam`, `menna`, `mohamed`, `noor` and `youssef`, on top of `main`.
 
 ```bash
 git init
@@ -132,17 +146,17 @@ git branch -M main
 git remote add origin https://github.com/<your-account>/<your-repo>.git
 git push -u origin main
 
-# one branch per member (the branch is created and pushed empty, then each member commits)
-for m in anan mariam mohamed noor youssef menna; do
-  git branch "member/$m"
-  git push origin "member/$m"
+# one branch per member, named exactly as the member is named in the team list
+for m in anan mariam menna mohamed noor youssef; do
+  git branch "$m"
+  git push origin "$m"
 done
 ```
 
 `scripts/push-to-github.sh` does the whole thing for you once you are logged in with `gh auth login`.
 
 Commit messages matter for the marks, so let each member make at least two real commits on their own
-branch (`git checkout member/anan`, edit something small, commit, push).
+branch (`git checkout anan`, edit something small, commit, push).
 
 ---
 

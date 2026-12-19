@@ -3,6 +3,7 @@
 import { db } from '@/lib/db';
 import { hashPassword } from '@/lib/auth';
 import { fail, redirectTo, str } from '@/lib/api';
+import { getLocale, translateVars } from '@/lib/i18n';
 
 export async function POST(req: Request) {
   const f = await req.formData();
@@ -39,5 +40,5 @@ export async function POST(req: Request) {
     }
   });
 
-  return redirectTo(req, '/verify', { email, ok: 'Account created. Enter the code to activate it.' });
+  return redirectTo(req, '/verify', { email, ok: translateVars(getLocale(), 'msg.accountCreated', {}) });
 }

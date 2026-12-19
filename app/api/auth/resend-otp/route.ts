@@ -1,6 +1,7 @@
 // Process 11.3 - regenerate a one-time code for an unverified account.
 import { db } from '@/lib/db';
 import { fail, redirectTo, str } from '@/lib/api';
+import { getLocale, translateVars } from '@/lib/i18n';
 
 export async function POST(req: Request) {
   const f = await req.formData();
@@ -13,5 +14,5 @@ export async function POST(req: Request) {
     where: { id: user.id },
     data: { otpCode, otpExpiresAt: new Date(Date.now() + 10 * 60 * 1000) }
   });
-  return redirectTo(req, '/verify', { email, ok: 'A new code has been generated.' });
+  return redirectTo(req, '/verify', { email, ok: translateVars(getLocale(), 'msg.codeSent', {}) });
 }

@@ -2,6 +2,7 @@
 // Reads: User (findByUsername) and verifies the bcrypt hash.
 // Writes: User.failedAttempts, User.isSuspended (suspend at 10 failures) and a Session row.
 import { db } from '@/lib/db';
+import { getLocale, translateVars } from '@/lib/i18n';
 import { checkPassword, createSession, homeFor } from '@/lib/auth';
 import { fail, redirectTo, str } from '@/lib/api';
 
@@ -11,10 +12,11 @@ export async function POST(req: Request) {
   const f = await req.formData();
   const email = str(f.get('email')).toLowerCase();
   const password = str(f.get('password'));
+  const locale = getLocale();
 
   const user = await db.user.findUnique({ where: { email } });
-  if (!user) return fail(req, '/', 'Email or password is incorrect.');
-  if (user.isSuspended) return fail(req, '/', 'This account is suspended. Contact the administrator.');
+  if (!user) return fail(req, '/', translateVars(locale, 'msg.badCredentials', {}));
+  if (user.isSuspended) return fail(req, '/', translateVars(locale, 'msg.suspended', {}));
 
   const valid = await checkPassword(password, user.passwordHash);
   if (!valid) {
@@ -28,14 +30,20 @@ export async function POST(req: Request) {
       req,
       '/',
       suspend
-        ? 'Account suspended after 10 failed attempts. Contact the administrator.'
-        : `Email or password is incorrect (attempt ${failedAttempts} of ${MAX_ATTEMPTS}).`
+        ? translateVars(locale, 'msg.suspendedAfter', {})
+        : translateVars(locale, 'msg.badCredentialsAttempt', {
+            n: String(failedAttempts),
+            max: String(MAX_ATTEMPTS)
+          })
     );
   }
 
-  if (!user.isVerified) return redirectTo(req, '/verify', { email: user.email, ok: 'Confirm your mobile number first.' });
+  if (!user.isVerified)
+    return redirectTo(req, '/verify', { email: user.email, ok: translateVars(locale, 'msg.notVerified', {}) });
 
   await db.user.update({ where: { id: user.id }, data: { failedAttempts: 0 } });
   await createSession(user.id, str(f.get('remember')) === 'on');
-  return redirectTo(req, homeFor(user.role), { ok: `Signed in as ${user.fullName}.` });
+  return redirectTo(req, homeFor(user.role), {
+    ok: translateVars(locale, 'msg.signedIn', { name: user.fullName })
+  });
 }

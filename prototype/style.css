@@ -534,3 +534,9 @@ textarea.input { min-height: 92px; resize: vertical; }
   display: grid; place-items: center; font-size: 14px; font-weight: 700;
 }
 [dir="rtl"] .proto-map { justify-content: flex-start; }
+
+/* the prototype keeps the app's two-column frame (the app itself uses flex now) */
+.app { display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: start; min-height: auto; }
+.app > .sidebar { border-inline-end: 1px solid var(--line); border-radius: 0; padding: 16px 12px 18px; }
+.app > .main { padding: 24px 26px 44px; max-width: none; }
+.app > .main > .page-head:first-child { margin-top: 0; }
