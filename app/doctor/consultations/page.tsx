@@ -129,7 +129,9 @@ export default async function DoctorConsultations({
               <tbody>
                 {rows.map((c) => (
                   <tr key={c.id}>
-                    <td className="small">{fmtDateTime(c.createdAt)}</td>
+                    <td className="small" style={{ whiteSpace: 'nowrap' }}>
+                      {fmtDateTime(c.createdAt)}
+                    </td>
                     <td className="mono small">{c.ticket.ticketNo}</td>
                     <td>
                       {c.ticket.patient.fullName}
