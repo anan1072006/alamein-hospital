@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Complaint management · Alamein Hospital prototype</title>
 <link rel="stylesheet" href="style.css">
+<script src="dict.js"></script>
 </head>
 <body>
 <div class="proto-bar">
@@ -12,6 +13,7 @@
   <span>Complaint management</span>
   <span style="margin-left:auto;display:flex;gap:12px;align-items:center">
     <button id="themeToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">Dark mode</button>
+    <button id="langToggle" type="button" style="border:1px solid #2b4566;background:transparent;color:#c3d2e2;border-radius:999px;padding:4px 12px;font:inherit;font-size:11.5px;cursor:pointer">العربية</button>
     <a href="index.html">All screens</a>
   </span>
 </div>
@@ -76,6 +78,48 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('alamein-theme', next); } catch (e) {}
       label();
+    });
+  })();
+
+  // Language: swap the English text nodes for the Arabic ones from the app's own table.
+  (function () {
+    var DICT = window.ALAMEIN_DICT || {};
+    var root = document.documentElement;
+    var btn = document.getElementById('langToggle');
+    function walk(node, toAr) {
+      for (var n = node.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3) {
+          var raw = n.nodeValue;
+          var text = raw.trim();
+          if (!text) continue;
+          if (toAr) {
+            if (DICT[text]) {
+              n.__en = raw;
+              n.nodeValue = raw.replace(text, DICT[text]);
+            }
+          } else if (n.__en !== undefined) {
+            n.nodeValue = n.__en;
+            n.__en = undefined;
+          }
+        } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') {
+          walk(n, toAr);
+        }
+      }
+    }
+    function apply(lang) {
+      var ar = lang === 'ar';
+      root.setAttribute('lang', ar ? 'ar' : 'en');
+      root.setAttribute('dir', ar ? 'rtl' : 'ltr');
+      walk(document.body, ar);
+      if (btn) btn.textContent = ar ? 'English' : 'العربية';
+      try { localStorage.setItem('alamein-lang', lang); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('alamein-lang'); } catch (e) {}
+    if (saved === 'ar') apply('ar');
+    else if (btn) btn.textContent = 'العربية';
+    if (btn) btn.addEventListener('click', function () {
+      apply(root.getAttribute('dir') === 'rtl' ? 'en' : 'ar');
     });
   })();
 </script>

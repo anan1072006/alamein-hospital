@@ -22,3 +22,20 @@ for (const s of screens) {
   written++;
 }
 console.log(`Wrote ${written} prototype screens to ${__dirname}`);
+
+// The prototype's Arabic comes from the same table as the app, so there is only one place to edit.
+const i18nSrc = fsx.readFileSync(path.join(__dirname, '..', 'lib', 'i18n.ts'), 'utf8');
+const entries = {};
+const re = /(?:'([^']+)'|"([^"]+)")\s*:\s*\{\s*en:\s*(?:'([^']*)'|"([^"]*)")\s*,\s*ar:\s*(?:'([^']*)'|"([^"]*)")/g;
+let m;
+while ((m = re.exec(i18nSrc))) {
+  const en = (m[3] ?? m[4] ?? '').trim();
+  const ar = (m[5] ?? m[6] ?? '').trim();
+  if (en && ar && en !== ar) entries[en] = ar;
+}
+fs.writeFileSync(
+  path.join(__dirname, 'dict.js'),
+  'window.ALAMEIN_DICT = ' + JSON.stringify(entries, null, 1) + ';\n',
+  'utf8'
+);
+console.log('Wrote dict.js with ' + Object.keys(entries).length + ' entries');
