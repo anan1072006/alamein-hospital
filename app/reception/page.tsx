@@ -249,7 +249,7 @@ export default async function ReceptionPage({
 
       <div className="page-foot">
         <span>© 2026 {tr('app.name')} · Patient Care Center</span>
-        <span className="trust">PCC Platform · CSE251</span>
+        <span className="trust">{tr('auth.secureNote')}</span>
       </div>
     </Shell>
   );

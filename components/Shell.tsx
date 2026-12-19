@@ -227,7 +227,6 @@ export default function Shell({
                 {tr('ui.signOut')}
               </button>
             </form>
-            <div className="sb-version">PCC Platform · CSE251</div>
           </div>
         </aside>
 

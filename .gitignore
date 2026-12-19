@@ -6,3 +6,5 @@ out
 *.log
 .DS_Store
 pgdata
+.vercel
+.env*

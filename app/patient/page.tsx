@@ -155,7 +155,9 @@ export default async function PatientDashboard({
             <b>
               {ahead} {tr('home.ahead')}
             </b>
-            {tr('home.estWait')} ~{ahead * 15} {tr('home.min')}
+            {ahead === 0
+              ? tr('home.youAreNext')
+              : `${tr('home.estWait')} ~${Math.max(1, ahead * 15)} ${tr('home.min')}`}
           </div>
           <div style={{ display: 'grid', gap: 8, minWidth: 150 }}>
             <Link className="btn" href={`/patient/tickets/${heroTicket.id}`}>
@@ -219,7 +221,7 @@ export default async function PatientDashboard({
             </div>
             {doctorsIn(c.id) > 0 ? (
               <span className="badge ok">
-                {doctorsIn(c.id)} {doctorsIn(c.id) === 1 ? tr('home.doctor') : tr('home.doctors')}
+                {doctorsIn(c.id)} {doctorsIn(c.id) === 1 ? tr('home.doctorAvailable') : tr('home.doctorsAvailable')}
               </span>
             ) : (
               <span className="badge info">{tr('home.bookingOpen')}</span>
